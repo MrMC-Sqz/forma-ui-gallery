@@ -1,0 +1,48 @@
+module.exports = async (page, assert) => {
+  const el = (s) => page.locator(s);
+  const snapshot = () =>
+    el("#tiles").evaluate((n) => [...n.children].map((b) => b.innerHTML).join(""));
+  const start = await snapshot();
+  assert(await el("#undo").isDisabled());
+  await el("#select").focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "brush");
+  await page.keyboard.press("Enter");
+  assert.equal(await el("#brush").getAttribute("aria-pressed"), "true");
+  const a = await el('[data-i="0"]').boundingBox(),
+    b = await el('[data-i="3"]').boundingBox();
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 14 });
+  await page.mouse.up();
+  assert.notEqual(await snapshot(), start);
+  await page.keyboard.press("Control+z");
+  assert.equal(await snapshot(), start);
+  await el("#redo").click();
+  assert.notEqual(await snapshot(), start);
+  await el("#undo").click();
+  await el("#select").click();
+  await el('[data-i="0"]').click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  assert.equal(await el('[data-i="1"]').getAttribute("aria-pressed"), "true");
+  await el('[data-shape="5"]').click();
+  assert(await el("#redo").isDisabled());
+  await el("#theme").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  assert.equal(await el("#theme").innerText(), "海岸晨光");
+  await el('[data-gap="0"]').focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await el("#value").innerText(), "10 px");
+  await el("#repeat").click();
+  assert(await el("#proof").isVisible());
+  await el("#repeat").click();
+  await el("#download").click();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "download");
+  await el("#help").click();
+  assert(await el("dialog").isVisible());
+  await page.keyboard.press("Escape");
+};

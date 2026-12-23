@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canto — Onda 01 table lamp</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <strong>Canto<sup>®</sup></strong>
+      <span>Objects for living</span>
+      <button id="about">Studio notes ↗</button>
+      <button id="bag">Bag (<span id="count">0</span>)</button>
+    </header>
+    <main>
+      <section class="studio" aria-label="Onda 01 lamp preview" data-finish="clay">
+        <svg id="lamp" viewBox="0 0 760 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="soft" x="-70%" y="-200%" width="240%" height="500%">
+              <feGaussianBlur stdDeviation="15" />
+            </filter>
+            <filter id="blur"><feGaussianBlur stdDeviation="3" /></filter>
+            <filter id="pin"><feGaussianBlur stdDeviation="1.2" /></filter>
+            <radialGradient id="glow">
+              <stop stop-color="#fff4cb" />
+              <stop offset=".46" stop-color="#ffc874" stop-opacity=".64" />
+              <stop offset="1" stop-color="#ffa146" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pole">
+              <stop stop-color="var(--medium)" />
+              <stop offset=".05" stop-color="var(--lit)" />
+              <stop offset=".18" stop-color="var(--medium)" />
+              <stop offset=".55" stop-color="var(--dark)" />
+              <stop offset=".9" stop-color="var(--black)" />
+              <stop offset="1" stop-color="var(--dark)" />
+            </linearGradient>
+            <linearGradient id="cast" x2="0" y2="1">
+              <stop stop-color="#210a03" stop-opacity=".94" />
+              <stop offset=".35" stop-color="#270d0500" />
+              <stop offset=".72" stop-color="#842d1500" />
+              <stop offset="1" stop-color="#ffc38e" stop-opacity=".17" />
+            </linearGradient>
+            <linearGradient id="litStem" x2="0" y2="1">
+              <stop stop-color="#fff7bc" />
+              <stop offset=".45" stop-color="#ffad53" stop-opacity=".55" />
+              <stop offset="1" stop-color="#ff852b00" />
+            </linearGradient>
+            <radialGradient id="dome" cx=".25" cy=".22" r=".91">
+              <stop stop-color="var(--lit)" />
+              <stop offset=".31" stop-color="var(--medium)" />
+              <stop offset=".62" stop-color="var(--shade)" />
+              <stop offset=".88" stop-color="var(--dark)" />
+              <stop offset="1" stop-color="var(--black)" />
+            </radialGradient>
+            <radialGradient id="rim" cx=".54" cy=".46" r=".56">
+              <stop offset=".78" stop-color="#fff4de00" />
+              <stop offset="1" stop-color="#fff2dd" stop-opacity=".18" />
+            </radialGradient>
+            <linearGradient id="brass">
+              <stop stop-color="#795637" />
+              <stop offset=".21" stop-color="#fff4c9" />
+              <stop offset=".45" stop-color="#c19761" />
+              <stop offset=".74" stop-color="#4d3018" />
+              <stop offset="1" stop-color="#af8350" />
+            </linearGradient>
+            <linearGradient id="rimline" x2="0" y2="1">
+              <stop stop-color="var(--dark)" stop-opacity="0" />
+              <stop offset=".8" stop-color="var(--black)" stop-opacity=".8" />
+              <stop offset=".95" stop-color="var(--black)" />
+              <stop offset="1" stop-color="var(--shade)" />
+            </linearGradient>
+            <path
+              id="shade"
+              d="M135 326C136 203 239 102 380 102S624 203 625 326C625 352 135 352 135 326Z"
+            />
+            <path id="stem" d="M319 310L288 576C288 607 472 607 472 576L441 310Z" />
+            <path id="cord" d="M406 562 C300 585 294 532 193 553 S11 621 -125 562" />
+          </defs>
+          <ellipse
+            cx="538"
+            cy="570"
+            rx="278"
+            ry="32"
+            fill="#362519"
+            opacity=".24"
+            filter="url(#soft)"
+            transform="rotate(-6 538 570)"
+          />
+          <ellipse
+            cx="431"
+            cy="579"
+            rx="160"
+            ry="26"
+            fill="#2f2016"
+            opacity=".4"
+            filter="url(#soft)"
+          />
+          <g class="light">
+            <ellipse cx="380" cy="570" rx="375" ry="115" fill="url(#glow)" />
+            <ellipse cx="380" cy="344" rx="320" ry="230" fill="url(#glow)" />
+          </g>
+          <g fill="none" stroke="#17100b" stroke-width="7">
+            <use
+              href="#cord"
+              transform="translate(4 4)"
+              opacity=".45"
+              stroke-width="9"
+              filter="url(#blur)"
+            />
+            <use href="#cord" />
+            <use href="#cord" transform="translate(0 -2)" stroke="#7d6960" stroke-width="1.7" />
+          </g>
+          <ellipse
+            cx="382"
+            cy="580"
+            rx="93"
+            ry="24"
+            fill="#23150e"
+            opacity=".84"
+            filter="url(#blur)"
+          />
+          <ellipse cx="380" cy="579" rx="90" ry="23" fill="#1b0d0b" />
+          <use href="#stem" fill="url(#pole)" />
+          <use href="#stem" fill="url(#cast)" />
+          <use href="#stem" class="light" fill="url(#litStem)" />
+          <path
+            d="M322 378 300 568 316 580 331 379Z"
+            fill="#fff2d5"
+            opacity=".13"
+            filter="url(#blur)"
+          />
+          <path
+            d="M343 387 335 565"
+            stroke="#fff7de"
+            stroke-width="3"
+            opacity=".15"
+            filter="url(#pin)"
+          />
+          <path
+            d="M289 573 C289 601 471 602 471 573"
+            fill="none"
+            stroke="#2a0905"
+            stroke-width="2"
+            opacity=".4"
+          />
+          <g transform="translate(361 507)">
+            <ellipse cx="2" cy="4" rx="11" ry="12" opacity=".4" filter="url(#blur)" />
+            <circle r="10" fill="url(#brass)" stroke="#452d1c" />
+            <ellipse
+              cx="-1.5"
+              cy="1"
+              rx="8"
+              ry="9"
+              fill="#c89e6c"
+              stroke="#f4d5a6"
+              stroke-width=".8"
+            />
+          </g>
+          <use href="#shade" fill="url(#dome)" />
+          <use href="#shade" fill="url(#rim)" />
+          <path
+            d="M168 261Q190 174 298 132L285 153Q202 184 168 261"
+            fill="#fff4dc"
+            opacity=".32"
+            filter="url(#soft)"
+          />
+          <path
+            d="M200 219 Q229 175 277 156 L265 177 Q232 188 200 219"
+            fill="#fff0db"
+            opacity=".49"
+            filter="url(#blur)"
+          />
+          <path
+            d="M278 155 292 148 283 165 270 171Z"
+            fill="#fff8ed"
+            opacity=".27"
+            filter="url(#pin)"
+          />
+          <path
+            d="M526 152Q592 201 605 276Q583 199 526 152"
+            fill="#ffe9df"
+            opacity=".22"
+            filter="url(#blur)"
+          />
+          <path
+            d="M135 316C136 342 624 342 625 316V327C624 353 136 353 135 327Z"
+            fill="url(#rimline)"
+          />
+          <path
+            d="M136 323C135 349 625 349 624 323"
+            fill="none"
+            stroke="#ffecdb"
+            stroke-width="1.5"
+            opacity=".36"
+          />
+          <path
+            class="light"
+            d="M136 329C136 356 624 356 624 329"
+            fill="none"
+            stroke="#ffecaf"
+            stroke-width="5"
+            filter="url(#blur)"
+          />
+        </svg>
+        <span id="number">01 &nbsp; / &nbsp; 03</span>
+        <button id="switch" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 0v4M12 20v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3" />
+          </svg>
+          <span>Turn on</span>
+        </button>
+      </section>
+      <section class="panel">
+        <div class="product">
+          <p class="meta">Lighting &nbsp; / &nbsp; Table lamps</p>
+          <h1>Onda 01</h1>
+          <div class="price">€295</div>
+          <p class="desc">
+            A quiet pool of light. A spun aluminium dome rests on a tapered base, finished by hand
+            in a soft, satin lacquer.
+          </p>
+          <p class="finish">Finish <span id="label" aria-live="polite">Burnt sienna</span></p>
+          <div class="swatches" role="group" aria-label="Finish">
+            <button aria-label="Burnt sienna" data-finish="clay" aria-pressed="true"></button>
+            <button aria-label="Limestone" data-finish="stone" aria-pressed="false"></button>
+            <button aria-label="Olive" data-finish="olive" aria-pressed="false"></button>
+          </div>
+          <button id="add">Add to bag <span>＋</span></button>
+          <details>
+            <summary>Materials &amp; dimensions</summary>
+            <p>
+              Powder-coated aluminium, brushed brass switch, cotton cable. H 32 cm × Ø 31 cm.
+              Integrated 6W LED, 2700 K.
+            </p>
+          </details>
+          <details>
+            <summary>Shipping &amp; returns</summary>
+            <p>
+              Design study only. Your bag lives on this page until you reload. No orders, payments
+              or shipments are created.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <dialog id="drawer" aria-labelledby="title">
+      <button id="close" aria-label="Close">×</button>
+      <h2 id="title"></h2>
+      <div id="contents"></div>
+      <button id="back">Continue exploring &nbsp; →</button>
+    </dialog>
+    <template id="note">
+      <p>
+        Onda began with a single arc. We paired a broad, light-catching shade with a quiet conical
+        base and chose three finishes inspired by a hillside in late afternoon.
+      </p>
+      <p>
+        Switch on the light to explore the silhouette after sunset. This interactive study uses a
+        digital illustration, not a physical product.
+      </p>
+    </template>
+  </body>
+</html>

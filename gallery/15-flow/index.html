@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flow · A week in September</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <aside id="side">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#6257ea" />
+          <path
+            d="M6 16C11 16 11 7 18 7h7M6 21c9 0 9-9 15-9h4M8 26c10 0 10-9 17-9"
+            stroke="white"
+            fill="none"
+            stroke-width="2.9"
+            stroke-linecap="round"
+          />
+        </svg>
+        Flow
+        <button class="compact" id="dismiss" aria-label="Close sidebar" data-icon="x"></button>
+      </div>
+      <section class="month">
+        <h2>September <span>2026</span></h2>
+        <div id="mini"></div>
+      </section>
+      <section class="filters">
+        <h2>My calendars</h2>
+        <div id="filters"></div>
+      </section>
+      <section class="week">
+        <h2>Scheduled this week</h2>
+        <strong id="hours"></strong>
+        <div id="breakdown"></div>
+        <p id="summary"></p>
+      </section>
+      <p class="seed">Sample week · Local session</p>
+    </aside>
+    <main>
+      <header>
+        <button
+          class="compact"
+          id="menu"
+          data-icon="menu"
+          aria-label="Open sidebar"
+          aria-controls="side"
+          aria-expanded="false"
+        ></button>
+        <h1>Sep 14 – 18</h1>
+        <span class="badge">Week 38</span>
+        <div class="switch" aria-label="Schedule view" role="group">
+          <button id="week">Week</button>
+          <button id="day">Day</button>
+        </div>
+        <button id="create" class="primary" aria-label="New event">
+          <i data-icon="plus"></i><span>New event</span>
+        </button>
+      </header>
+      <div class="calendar">
+        <div class="head">
+          <span>SEP</span>
+          <div id="days"></div>
+        </div>
+        <div class="canvas">
+          <div id="ticks"></div>
+          <div id="grid">
+            <div id="marker" hidden></div>
+            <div id="items"></div>
+          </div>
+        </div>
+      </div>
+      <footer>
+        <i data-icon="drag"></i><span>Drag to move</span>
+        <span class="keys">or <kbd>Alt</kbd> + <kbd>↑ ↓</kbd></span>
+        <button id="undo" disabled><i data-icon="back"></i>Undo</button>
+      </footer>
+    </main>
+    <dialog aria-label="Event details">
+      <div class="surface"></div>
+      <form>
+        <div class="formhead">
+          <b id="mode"></b
+          ><button type="button" id="close" data-icon="x" aria-label="Cancel"></button>
+        </div>
+        <input
+          id="name"
+          aria-label="Event title"
+          maxlength="60"
+          required
+          placeholder="Event title"
+        />
+        <label><i data-icon="calendar"></i>Day<select id="weekday"></select></label>
+        <label><i data-icon="clock"></i>Starts<select id="start"></select></label>
+        <label><i data-icon="duration"></i>Duration<select id="duration"></select></label>
+        <label><i data-icon="layers"></i>Calendar<select id="color"></select></label>
+        <div id="error" role="alert"></div>
+        <div class="actions">
+          <button type="button" id="remove"><i data-icon="trash"></i>Delete</button>
+          <button type="submit" class="primary">Save event</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" hidden>
+      <span role="status" aria-live="polite"></span>
+      <button id="revert">Undo</button>
+    </div>
+  </body>
+</html>

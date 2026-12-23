@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Punch · 好心情贴纸机</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="#ffce40" stroke="currentColor" stroke-width="2.6" />
+          <path
+            d="M12 12v4m11-4v4M9 21q9 11 18 0"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            fill="none"
+          /></svg
+        >Punch<span>.</span>
+      </div>
+      <button id="audio" aria-pressed="false" aria-label="机械音效">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3Z" />
+          <path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+          <path id="mute" d="m16 10 5 5m0-5-5 5" /></svg
+        ><span>音效关</span>
+      </button>
+    </header>
+    <main>
+      <section class="copy">
+        <div class="eyebrow">STICKER PRESS　/　P–30</div>
+        <h1>
+          好心情<br /><span
+            >贴纸机<svg aria-hidden="true" viewBox="0 0 300 21" preserveAspectRatio="none">
+              <path
+                d="M6 16Q125 -2 295 9M66 17Q137 9 258 14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+              /></svg></span
+          ><svg class="glints" viewBox="0 0 62 80" aria-hidden="true">
+            <path
+              d="M30 6q-1 25-19 31 17 1 19 27 3-26 20-30Q33 31 30 6Z"
+              fill="#ffcc37"
+              stroke="currentColor"
+              stroke-linejoin="round"
+              stroke-width="3"
+            />
+            <path d="M51 43q-1 15-11 19 10 3 11 15 1-12 11-16-11-2-11-18Z" fill="currentColor" />
+          </svg>
+        </h1>
+        <p>选好图案，按下红色按钮。<br />松手，收下今天的好心情。</p>
+        <button id="book" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="3" width="16" height="18" rx="3" />
+            <path d="M3 8h4m-4 4h4m-4 4h4m5-7h5" />
+          </svg>
+          贴纸册 <span id="count">01</span>
+        </button>
+      </section>
+      <section id="machine" aria-label="贴纸打印机">
+        <div class="chassis">
+          <div class="case">
+            <div class="grill" aria-hidden="true"></div>
+            <div class="model">Punch<span>.</span><small>P–30</small></div>
+            <div class="panel">
+              <div class="status"><i></i><span id="message" role="status">准备就绪</span></div>
+              <div id="counter" aria-hidden="true">001</div>
+              <div id="choices" role="group" aria-label="选择图案"></div>
+              <div class="rim">
+                <button id="print" aria-label="印一张" aria-describedby="help">
+                  <span class="side"></span>
+                  <span class="cap"
+                    ><svg viewBox="0 0 26 24" aria-hidden="true">
+                      <path d="M7 7V2h12v5m-12 11H3V7h20v11h-4m0-5H7v9h12Z" />
+                      <path d="M10 16h6m-6 3h4m5-9h1" /></svg
+                    >印一张</span
+                  >
+                </button>
+              </div>
+            </div>
+            <div class="fasten" aria-hidden="true"><i></i><span>STICKER OUTPUT</span><i></i></div>
+            <div class="slot" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="paperway"><div id="ticket"></div></div>
+        <span id="help">按下后移出按键再松开，可取消打印。</span>
+      </section>
+    </main>
+    <dialog aria-labelledby="book-title">
+      <div class="head">
+        <h2 id="book-title">贴纸册</h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <p>刷新页面后贴纸会清空。点一张即可保存 PNG。</p>
+      <div id="collection"></div>
+      <span role="status" id="notice"></span>
+    </dialog>
+  </body>
+</html>

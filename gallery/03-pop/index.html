@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Offbeat '27 · Independent design festival</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <path
+            d="M21 0v42M0 21h42M6 6l30 30M6 36L36 6"
+            stroke="currentColor"
+            stroke-width="8"
+          /></svg
+        >Offbeat
+      </div>
+      <nav aria-label="Festival">
+        <button data-show="people">Lineup</button>
+        <button data-show="events">Schedule</button>
+        <button class="dark" data-show="tickets">Get tickets <span>↗</span></button>
+      </nav>
+    </header>
+    <main>
+      <div class="copy">
+        <div class="stamp">June 12, 2027 <b>✦</b> Shanghai</div>
+        <h1>Make<br />Noise!</h1>
+        <p>
+          A one-day festival for independent designers,<br class="wide" />
+          illustrators and creative misfits.
+        </p>
+        <button class="ticket" data-show="tickets">Grab a pass <span>↗</span></button>
+      </div>
+      <img
+        src="bloom.svg"
+        alt="A smiling pink flower in purple trainers striding across the poster."
+      />
+    </main>
+    <div class="stripe" aria-label="Illustration, motion, lettering, print, sound and design">
+      <div aria-hidden="true">
+        <span>Illustration</span><i>✳</i><span>Motion</span><i>✳</i><span>Lettering</span><i>✳</i
+        ><span>Print</span><i>✳</i><span>Sound</span><i>✳</i><span>Design</span><i>✳</i>
+      </div>
+    </div>
+    <dialog aria-labelledby="heading">
+      <button class="close" aria-label="Close">×</button>
+      <div class="meta">Offbeat '27 / Shanghai</div>
+      <h2 id="heading"></h2>
+      <section id="people" hidden>
+        <p><strong>Nico Lin</strong>Independent illustrator · Shanghai</p>
+        <p><strong>Studio Jam</strong>Type and motion duo · Taipei</p>
+        <p><strong>May Song</strong>Risograph printmaker · Hangzhou</p>
+        <button data-show="events" class="ticket">See schedule →</button>
+      </section>
+      <section id="events" hidden>
+        <p><strong>10:00　Sketch club</strong>Nico Lin · Main stage</p>
+        <p><strong>13:30　Letters on loop</strong>Studio Jam · Main stage</p>
+        <p><strong>16:00　Riso remix</strong>May Song · Print room</p>
+        <button data-show="tickets" class="ticket">Get tickets →</button>
+      </section>
+      <section id="tickets" hidden>
+        <p><strong>Day pass · ¥129</strong>June 12 · 10:00–18:00 · Dock Hall</p>
+        <div class="qty">
+          <button id="minus" aria-label="Remove one">−</button><output id="amount"></output
+          ><button id="plus" aria-label="Add one">+</button><b id="total"></b>
+        </div>
+        <button class="ticket" data-show="pass">Preview pass →</button>
+        <small>Demo only. No payment or reservation.</small>
+      </section>
+      <section id="pass" hidden>
+        <p class="paper">
+          <strong id="count"></strong>Offbeat · Dock Hall, Shanghai<br />June 12, 2027 ·
+          10:00–18:00<em>Sample only · Not valid for entry</em>
+        </p>
+        <button class="ticket" data-show="tickets">← Edit count</button>
+      </section>
+    </dialog>
+  </body>
+</html>

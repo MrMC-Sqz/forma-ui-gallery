@@ -1,0 +1,51 @@
+module.exports = async (page, assert) => {
+  const button = page.locator("#print");
+  const number = () => page.locator("#counter").textContent();
+  const pressed = () =>
+    page.locator("#machine").evaluate((node) => node.classList.contains("pressed"));
+  const box = await button.boundingBox(),
+    x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  assert.equal(await number(), "001");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  assert(await pressed());
+  assert.equal(await number(), "001");
+  await page.mouse.move(x - box.width, y);
+  assert(!(await pressed()));
+  await page.mouse.up();
+  assert.equal(await number(), "001");
+  await page.click("#choices button:nth-child(2)");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - box.width, y);
+  await page.mouse.move(x, y);
+  assert(await pressed());
+  await page.mouse.up();
+  assert.equal(await number(), "002");
+  assert.match(await page.innerText("#ticket"), /开心花开/);
+  await page.mouse.click(x, y);
+  assert.equal(await number(), "002");
+  await page.waitForSelector("#print[aria-disabled=false]");
+  await button.focus();
+  await page.keyboard.down("Space");
+  assert(await pressed());
+  await page.keyboard.press("Escape");
+  await page.keyboard.up("Space");
+  assert.equal(await number(), "002");
+  assert(!(await pressed()));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  assert.equal(await number(), "002");
+  await page.keyboard.up("Enter");
+  assert.equal(await number(), "003");
+  assert.equal(await button.getAttribute("aria-disabled"), "false");
+  await page.keyboard.press("Space");
+  assert.equal(await number(), "004");
+  await page.click("#book");
+  assert.equal(await page.locator("#collection button").count(), 4);
+  await page.keyboard.press("Escape");
+  assert(await page.locator("dialog").isHidden());
+  assert(await page.locator("#book").evaluate((node) => node === document.activeElement));
+};

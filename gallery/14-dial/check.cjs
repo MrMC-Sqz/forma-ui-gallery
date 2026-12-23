@@ -1,0 +1,38 @@
+module.exports = async (page, assert) => {
+  const tempo = page.locator('#tempo');
+  const box = await tempo.boundingBox();
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 48, { steps: 6 });
+  await page.mouse.up();
+  assert.equal(await page.textContent('#speed'), '144');
+  await page.mouse.move(x, y);
+  await page.keyboard.down('Shift');
+  await page.mouse.down();
+  await page.mouse.move(x, y + 48, { steps: 6 });
+  await page.mouse.up();
+  await page.keyboard.up('Shift');
+  assert.equal(await page.textContent('#speed'), '135');
+  await tempo.press('ArrowDown');
+  assert.equal(await tempo.getAttribute('aria-valuenow'), '134');
+  const shape = await page.getAttribute('#wave', 'd');
+  await page.locator('#tone').press('End');
+  assert.equal(await page.textContent('#timbre'), '100');
+  assert.notEqual(await page.getAttribute('#wave', 'd'), shape);
+  await page.keyboard.press('2');
+  assert.equal(await page.locator('.step').nth(1).getAttribute('aria-pressed'), 'true');
+  await page.click('#pattern');
+  assert.equal(await page.textContent('#bank'), 'B / EMBER');
+  await page.click('#play');
+  await page.waitForSelector('.step.live');
+  await page.click('#reset');
+  assert.equal(await page.textContent('#state'), 'STOP');
+  assert.equal(await page.textContent('#speed'), '108');
+  assert.equal(await page.locator('.step').nth(1).getAttribute('aria-pressed'), 'false');
+  await page.click('#guide');
+  assert.ok(await page.isVisible('dialog[open]'));
+  await page.keyboard.press('Escape');
+  assert.ok(!(await page.isVisible('dialog[open]')));
+};

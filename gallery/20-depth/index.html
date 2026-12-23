@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eclipse — Umbra Editions</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" />
+          <path
+            d="M20 2Q38 20 20 38Q2 20 20 2ZM2 20H38M20 2V38M4 12H36M4 28H36"
+            stroke="currentColor"
+            stroke-width="1.5"
+          />
+        </svg>
+        Umbra<span>EDITIONS</span>
+      </div>
+      <button id="details" aria-haspopup="dialog">
+        Edition notes
+        <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+      </button>
+    </header>
+    <main>
+      <div class="heading">
+        <div class="eyebrow"><span></span> Celestial series &ensp;/&ensp; 01</div>
+        <h1>Eclipse</h1>
+        <p>
+          A sculpted horizon beneath a black sun.<br />Explore the relief as it catches the light.
+        </p>
+      </div>
+      <div class="showpiece">
+        <div class="halo" aria-hidden="true"></div>
+        <button
+          id="stage"
+          aria-label="Turn the Eclipse card over"
+          aria-pressed="false"
+          aria-describedby="tip"
+        >
+          <span class="cast"></span>
+          <span class="lens">
+            <span class="rotor">
+              <span class="edge"></span>
+              <span class="face front">
+                <canvas id="sky" width="1500" height="942"></canvas>
+                <canvas id="hills" width="1500" height="942"></canvas>
+                <span class="foil"></span>
+                <span class="glint"></span>
+                <span class="crease"></span>
+              </span>
+              <span class="face back">
+                <canvas id="rose" width="1500" height="942"></canvas>
+                <span class="foil"></span>
+                <span class="glint"></span>
+                <span class="crease"></span>
+              </span>
+              <span class="labels front">
+                <span class="stamp">
+                  <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+                    <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" />
+                    <path
+                      d="M20 2Q38 20 20 38Q2 20 20 2ZM2 20H38M20 2V38M4 12H36M4 28H36"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    /></svg
+                  >UMBRA
+                </span>
+                <span class="ordinal">Fig. 01</span>
+                <span class="inscription">ECLIPSE</span>
+                <span class="series">№ 084 / 250</span>
+              </span>
+              <span class="labels back">
+                <span class="stamp">UMBRA EDITIONS</span>
+                <span class="ordinal">I / III</span>
+                <span class="inscription">CELESTIAL I</span>
+                <span class="series">№ 084 / 250</span>
+              </span>
+            </span>
+          </span>
+        </button>
+        <div class="caption">
+          <span id="side">Obverse</span>
+          <span class="scale" aria-hidden="true"></span>
+          <span id="angle">−09°</span>
+        </div>
+      </div>
+      <section class="controls" aria-label="Card controls">
+        <div class="finish">Finish &nbsp;/&nbsp; <output id="finish">Copper</output></div>
+        <div class="swatches" aria-label="Choose finish" role="group">
+          <button aria-label="Copper" aria-pressed="true" data-tone="0"></button>
+          <button aria-label="Titanium" aria-pressed="false" data-tone="1"></button>
+          <button aria-label="Verdigris" aria-pressed="false" data-tone="2"></button>
+        </div>
+        <button id="flip">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M14 3h4a2 2 0 0 1 2 2v8M10 3H6a2 2 0 0 0-2 2v8M2 15c0 6 20 6 20 0M17 11l5 4 1-5"
+            />
+          </svg>
+          <span>Flip card</span>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <span>ART OBJECT &nbsp; 01 — 03</span>
+      <span id="tip"
+        ><svg viewBox="0 0 24 24"><path d="m4 4 7 17 2.5-7.5L21 11Z" /></svg>
+        <span id="gesture">Move or drag to tilt · Arrow keys to adjust</span>
+      </span>
+    </footer>
+    <dialog aria-labelledby="note-title">
+      <form method="dialog">
+        <div class="eyebrow">Umbra Editions</div>
+        <button aria-label="Close notes">
+          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+        </button>
+      </form>
+      <h2 id="note-title">Eclipse</h2>
+      <p>
+        A digital study of a metal art card. The sun, its corona and the engraved hills are drawn in
+        your browser. Flip the piece to see the geometric engraving on the reverse.
+      </p>
+      <dl>
+        <dt>Finish</dt>
+        <dd id="material"></dd>
+        <dt>Series</dt>
+        <dd>Celestial · I</dd>
+        <dt>Edition</dt>
+        <dd>084 of 250</dd>
+      </dl>
+      <p>
+        Click or tap the card to flip it. Use the arrow keys to tilt, then press Escape to return to
+        the resting angle.
+      </p>
+    </dialog>
+  </body>
+</html>

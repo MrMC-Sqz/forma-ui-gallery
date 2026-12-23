@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Atelier Neri — The shape of light</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="direction" viewBox="0 0 18 24">
+          <path d="M9 1v21m-7-8 7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.4" />
+        </symbol>
+        <symbol id="monogram" viewBox="0 0 46 39">
+          <path fill="currentColor" d="M0 38V13L12 1v37Zm17 0V13L29 1v37Zm17 0V13L46 1v37Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a class="wordmark" href="#top"
+        ><svg><use href="#monogram" /></svg>Atelier Neri</a
+      >
+      <span class="discipline">Architecture &amp; Interiors</span>
+      <nav aria-label="Studio">
+        <button data-open="studio">Studio</button>
+        <button data-open="index">Index <i class="bars"></i></button>
+      </nav>
+    </header>
+    <main>
+      <section class="sequence" aria-labelledby="title">
+        <div id="walden" class="destination" tabindex="-1" aria-label="Study one, Walden 7"></div>
+        <div class="stage">
+          <div class="intro">
+            <h1 id="title">The shape <em>of light</em></h1>
+            <div class="issue">Field Journal <span>Nº 01</span></div>
+          </div>
+          <div class="frame">
+            <img
+              src="walden.webp"
+              fetchpriority="high"
+              alt="A shaft of sunlight between terracotta columns at Walden 7."
+            />
+            <div class="shade"></div>
+          </div>
+          <div class="rail">
+            <div class="ordinal">01 <span></span> 03</div>
+            <span class="plate">Walden 7 <em>·</em> Spain</span>
+            <a href="#walden"
+              >Scroll to explore <svg><use href="#direction" /></svg
+            ></a>
+          </div>
+          <div class="first page-text">
+            <span class="eyebrow">01 &nbsp; / &nbsp; Sant Just Desvern, Spain</span>
+            <h2>Walden <em>7</em></h2>
+            <p>
+              A column cuts the courtyard in two. Light catches its edge, drawing a thin line
+              between the warmth of the passage and the cool green beyond.
+            </p>
+            <div class="credits">Ricardo Bofill <i></i> Photo by Kto.to. Radek</div>
+            <a class="next" href="#passage"
+              >Next study <svg><use href="#direction" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="passage" tabindex="-1" aria-labelledby="passage-name">
+        <figure>
+          <img
+            src="passage.webp"
+            alt="Sun reflects off glass beside a concrete passage in Provence."
+          />
+          <figcaption>Fig. 02 <span>Photograph by Claudio Poggio</span></figcaption>
+        </figure>
+        <div class="page-text">
+          <span class="eyebrow">02 &nbsp; / &nbsp; Provence, France</span>
+          <h2 id="passage-name">Château<br /><em>La Coste</em></h2>
+          <p>
+            The passage is a clock. Each upright casts a shadow across the floor. Walking towards
+            the trees, we cross one mark after another.
+          </p>
+          <div class="credits">Tadao Ando <i></i> Art Centre</div>
+          <a class="next" href="#arc"
+            >Next study <svg><use href="#direction" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="chapter" id="arc" tabindex="-1" aria-labelledby="arc-name">
+        <figure>
+          <img
+            src="arc.webp"
+            alt="The curving handrail and raw concrete wall of a spiral staircase in Kobe."
+          />
+          <figcaption>Fig. 03 <span>Photograph by たかひろ にしぞの</span></figcaption>
+        </figure>
+        <div class="page-text">
+          <span class="eyebrow">03 &nbsp; / &nbsp; Kobe, Japan</span>
+          <h2 id="arc-name">Hyogo <em>Museum</em></h2>
+          <p>
+            The eye climbs before the body does. The handrail rises against a wall that changes from
+            charcoal to chalk in a single turn.
+          </p>
+          <div class="credits">Tadao Ando <i></i> Hyogo Prefectural Museum of Art</div>
+          <a class="next back" href="#top"
+            >Back to cover <svg><use href="#direction" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <div id="reader" hidden>
+      <button data-open="index" aria-label="Chapter index">
+        <span>01 / 03</span><i class="bars"></i>
+      </button>
+      <div class="meter"></div>
+    </div>
+    <dialog aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title">Index</h2>
+        <button id="close" aria-label="Close" autofocus>Close <i></i></button>
+      </div>
+      <nav id="index" aria-label="Chapter index">
+        <a href="#walden"
+          ><small>01</small><img src="walden.webp" alt="" /><b>Walden 7</b><span>Spain</span
+          ><svg><use href="#direction" /></svg
+        ></a>
+        <a href="#passage"
+          ><small>02</small><img src="passage.webp" alt="" /><b>Château La Coste</b
+          ><span>France</span><svg><use href="#direction" /></svg
+        ></a>
+        <a href="#arc"
+          ><small>03</small><img src="arc.webp" alt="" /><b>Hyogo Museum</b><span>Japan</span
+          ><svg><use href="#direction" /></svg
+        ></a>
+        <a href="#top" class="back"
+          >Back to cover <svg><use href="#direction" /></svg
+        ></a>
+      </nav>
+      <section id="studio" hidden>
+        <svg><use href="#monogram" /></svg>
+        <p>
+          Atelier Neri is a fictional architecture and interiors studio. Our field journal studies
+          the buildings we learn from.
+        </p>
+        <p>
+          In this issue, three photographs trace a path from a Spanish courtyard to a Japanese
+          stairwell. The works are by Ricardo Bofill and Tadao Ando.
+        </p>
+        <button data-open="index">Browse the studies <span>→</span></button>
+      </section>
+    </dialog>
+  </body>
+</html>

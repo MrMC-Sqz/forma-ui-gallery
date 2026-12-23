@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay · 部署控制台</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body data-state="idle">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 38" fill="currentColor" aria-hidden="true">
+          <path d="m0 14 22-12 19 10-22 12Z" />
+          <path d="m0 26 7-4 12 6.5L34 20l7 4-22 12Z" opacity=".66" />
+        </svg>
+        Relay
+      </div>
+      <span class="title">部署控制台</span>
+      <button id="help" type="button" aria-label="查看本地演示说明">
+        <i></i>本地沙盒<svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-9v.6" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>新建部署</h1>
+        <p>选择代码分支与目标环境，预览本次发布。</p>
+      </section>
+      <form id="publish" novalidate>
+        <fieldset id="config">
+          <label for="project">项目名称</label>
+          <div class="input">
+            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10" /></svg>
+            <input
+              id="project"
+              name="project"
+              value="aurora-web"
+              autocomplete="off"
+              maxlength="32"
+              aria-describedby="validation"
+            />
+          </div>
+          <span id="validation" role="alert" hidden></span>
+          <label for="branch">代码分支</label>
+          <div class="input">
+            <svg viewBox="0 0 24 24">
+              <circle cx="6" cy="18" r="2.5" />
+              <circle cx="17" cy="6" r="2.5" />
+              <path d="M6 3v12m2.5 2C14 17 17 14 17 8.5" />
+            </svg>
+            <select id="branch" name="branch">
+              <option>main</option>
+              <option>develop</option>
+              <option>feature/search</option>
+            </select>
+            <svg class="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </div>
+          <fieldset class="targets">
+            <legend>目标环境</legend>
+            <div>
+              <label>
+                <input type="radio" name="env" value="预览环境" checked />
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 12Q12-3 22 12 12 27 2 12Z" />
+                  <circle cx="12" cy="12" r="3.5" /></svg
+                >预览环境
+              </label>
+              <label>
+                <input type="radio" name="env" value="测试环境" />
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 3h8m-6 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 13h8" /></svg
+                >测试环境
+              </label>
+            </div>
+          </fieldset>
+          <button id="fault" type="button" role="switch" aria-checked="false">
+            <span>模拟一次构建失败</span><i aria-hidden="true"></i>
+          </button>
+        </fieldset>
+        <button id="deploy" type="submit" aria-disabled="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="launch"
+              d="M4 16a5 5 0 0 1 2-9.5 6.4 6.4 0 0 1 12 1.8A4 4 0 0 1 20 16M12 21V11m-4 4 4-4 4 4"
+            />
+            <path class="retry" d="M4 5v6h6M4 11a8 8 0 1 1 1.4 6" />
+            <path class="done" d="M4 12l5 5L20 6" />
+            <circle class="busy" cx="12" cy="12" r="8" stroke-dasharray="34 18" />
+          </svg>
+          <span id="action">开始部署</span>
+        </button>
+        <p id="notice" aria-live="polite" aria-atomic="true">所有操作仅在浏览器内模拟。</p>
+      </form>
+      <section id="preview" aria-label="部署进度">
+        <svg
+          class="diagram"
+          viewBox="0 0 600 475"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="glass" x1="0" x2=".92" y1=".2" y2=".88">
+              <stop stop-color="#262145" />
+              <stop offset=".42" stop-color="#11152b" />
+              <stop offset="1" stop-color="#302b60" />
+            </linearGradient>
+            <linearGradient id="sides" x2="1" y2="0">
+              <stop stop-color="#251d43" />
+              <stop offset=".11" stop-color="#12152c" />
+              <stop offset=".46" stop-color="#3c3464" />
+              <stop offset=".5" stop-color="#7365b3" />
+              <stop offset=".54" stop-color="#171833" />
+              <stop offset=".85" stop-color="#0b1028" />
+              <stop offset="1" stop-color="#424576" />
+            </linearGradient>
+            <linearGradient id="tint" x2="1" y2=".85">
+              <stop stop-color="#b4acff" />
+              <stop offset=".27" stop-color="#8a69ff" />
+              <stop offset=".56" stop-color="#5130d5" />
+              <stop offset="1" stop-color="#171851" />
+            </linearGradient>
+            <linearGradient id="light">
+              <stop stop-color="#9d7eff" />
+              <stop offset=".48" stop-color="#f3ecff" />
+              <stop offset="1" stop-color="#6bcbff" />
+            </linearGradient>
+            <radialGradient id="halo">
+              <stop stop-color="var(--signal)" stop-opacity=".4" />
+              <stop offset="1" stop-color="var(--signal)" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="fade">
+              <stop offset=".24" stop-color="white" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="lattice" width="88" height="44" patternUnits="userSpaceOnUse">
+              <path d="M0 0 88 44M0 44 88 0" stroke="#9894fd" stroke-opacity=".19" stroke-width=".65" />
+              <circle cx="44" cy="22" r="1.9" fill="#afaaff" fill-opacity=".36" />
+            </pattern>
+            <mask id="vignette"><ellipse cx="300" cy="245" rx="300" ry="245" fill="url(#fade)" /></mask>
+            <filter id="blur" x="-100%" width="300%" y="-100%" height="300%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+            <filter id="glow" x="-100%" width="300%" y="-100%" height="300%">
+              <feGaussianBlur stdDeviation="2" />
+            </filter>
+            <path
+              id="lid"
+              d="M132 233Q115 224 132 215L282 140Q300 131 318 140L468 215Q485 224 468 233L318 308Q300 317 282 308Z"
+            />
+            <path
+              id="rim"
+              d="M124 224V248Q124 253 132 257L282 332Q300 341 318 332L468 257Q476 253 476 248V224Z"
+            />
+            <path id="front" d="M124 228Q124 234 132 238L282 313Q300 322 318 313L468 238Q476 234 476 228" />
+            <g id="platform">
+              <use href="#rim" fill="url(#sides)" stroke="#a398f2" stroke-opacity=".47" />
+              <use href="#lid" fill="url(#glass)" stroke="url(#light)" stroke-width="1.5" />
+              <use href="#front" stroke="#9589ff" opacity=".38" />
+              <path d="m137 242 35 18" stroke="#14122c" stroke-width="6" stroke-linecap="round" />
+              <path
+                d="m137 242 35 18"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="1 8"
+              />
+              <path d="M361 304 453 258" stroke="#12122b" stroke-width="9" stroke-linecap="round" />
+              <path d="M361 304 453 258" stroke="#555781" stroke-width="5" stroke-dasharray="1 5" />
+            </g>
+            <path
+              id="routes"
+              d="M0 68 97 116H155L242 160M10 316 79 281H152L212 251M77 451 153 413V382L243 337M576 429 458 370V332L419 312M579 110 504 147H451L402 172M600 309 512 265H488L435 239"
+            />
+            <g id="pin">
+              <circle r="9" stroke="currentColor" opacity=".38" />
+              <circle r="4" fill="currentColor" />
+              <circle r="8" fill="currentColor" filter="url(#blur)" />
+            </g>
+          </defs>
+          <ellipse cx="305" cy="270" rx="268" ry="208" fill="url(#halo)" />
+          <g mask="url(#vignette)">
+            <path fill="url(#lattice)" d="M0 0H600V475H0Z" />
+            <use href="#routes" stroke="#9f8efd" stroke-opacity=".62" stroke-width="1.2" />
+            <use
+              href="#routes"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-dasharray="28 152"
+              class="circuit"
+            />
+          </g>
+          <use href="#pin" x="97" y="116" />
+          <use href="#pin" x="79" y="281" />
+          <use href="#pin" x="153" y="382" />
+          <use href="#pin" x="458" y="370" />
+          <use href="#pin" x="504" y="147" />
+          <use href="#pin" x="512" y="265" />
+          <g id="bottom">
+            <use href="#platform" y="76" />
+            <use href="#front" y="79" stroke="currentColor" stroke-width="2.5" />
+            <use href="#lid" y="76" fill="url(#halo)" />
+            <use href="#front" y="79" stroke="currentColor" stroke-width="4" filter="url(#blur)" />
+          </g>
+          <g id="middle">
+            <use href="#platform" y="5" />
+            <use href="#lid" y="5" fill="url(#halo)" />
+            <use href="#front" y="8" stroke="currentColor" stroke-width="2.5" />
+            <use href="#front" y="8" stroke="currentColor" stroke-width="6" filter="url(#blur)" />
+          </g>
+          <g id="upper">
+            <use href="#platform" y="-66" />
+            <use href="#lid" y="-66" fill="url(#tint)" stroke="url(#light)" stroke-width="1.8" />
+            <use href="#lid" y="-66" fill="url(#halo)" />
+            <use
+              href="#lid"
+              y="-66"
+              transform="translate(36 19)scale(.88)"
+              stroke="#e4e3ff"
+              stroke-width="1"
+              opacity=".45"
+            />
+            <use href="#front" y="-63" stroke="url(#light)" stroke-width="3" />
+            <use href="#front" y="-63" stroke="currentColor" stroke-width="8" filter="url(#blur)" />
+            <g id="emblem" fill="#f8f5ff">
+              <path d="m223 155 81-41 74 38-81 41Z" />
+              <path d="m222 174 14-7 61 31 67-34 14 7-81 41Z" opacity=".7" />
+            </g>
+            <use href="#emblem" filter="url(#blur)" opacity=".45" />
+            <path
+              d="m207 191 76 38Q300 237 317 229L443 166"
+              stroke="#dddfff"
+              opacity=".8"
+              stroke-width="1.3"
+              stroke-dasharray="1 6"
+            />
+          </g>
+          <g stroke="currentColor" opacity=".86" stroke-linecap="round">
+            <path d="M192 120V63M403 121V72M457 142V100M261 78V35" stroke-dasharray="2 5" />
+            <path d="M192 97V73M403 105V89M261 66V57" stroke-width="2" />
+          </g>
+          <g fill="#e6dcff">
+            <circle cx="403" cy="83" r="3" />
+            <circle cx="192" cy="70" r="3" />
+            <circle cx="261" cy="38" r="2" />
+            <circle cx="457" cy="97" r="2" />
+          </g>
+        </svg>
+        <ol>
+          <li><i></i>校验代码</li>
+          <li><i></i>构建应用</li>
+          <li><i></i>发布版本</li>
+        </ol>
+      </section>
+    </main>
+    <dialog aria-labelledby="helpHeading" id="about">
+      <h2 id="helpHeading">关于本地沙盒</h2>
+      <p>这里模拟一次云部署。输入项目名后，可切换示例分支和环境。所有内容都留在当前页面，刷新后重置。</p>
+      <p>打开“模拟一次构建失败”可体验失败和重试。失败只触发一次，不用重新填写配置。</p>
+      <button type="button" class="dismiss">知道了</button>
+    </dialog>
+    <dialog aria-labelledby="receiptTitle" id="details">
+      <svg class="success" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
+      <h2 id="receiptTitle">部署完成</h2>
+      <p>本地模拟结果，未连接实际云服务。</p>
+      <dl>
+        <div>
+          <dt>任务编号</dt>
+          <dd id="job"></dd>
+        </div>
+        <div>
+          <dt>项目名称</dt>
+          <dd id="projectOut"></dd>
+        </div>
+        <div>
+          <dt>代码分支</dt>
+          <dd id="branchOut"></dd>
+        </div>
+        <div>
+          <dt>目标环境</dt>
+          <dd id="envOut"></dd>
+        </div>
+      </dl>
+      <button type="button" class="dismiss">返回控制台</button>
+    </dialog>
+  </body>
+</html>

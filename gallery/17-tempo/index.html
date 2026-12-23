@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tempo · 动效实验室</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg viewBox="0 0 44 36" aria-hidden="true">
+          <path
+            d="M1 18C1 0 18 0 18 18S35 36 35 18S18 0 18 18S1 36 1 18M10 18C10 0 27 0 27 18S43 36 43 18S27 0 27 18S10 36 10 18"
+          /></svg
+        >Tempo
+      </h1>
+      <span>动效实验室</span>
+      <button id="reset">
+        <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>重置
+      </button>
+      <button id="copy">
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="9" width="12" height="12" rx="2" />
+          <path d="M15 5V3H3V15H5" /></svg
+        >复制 CSS
+      </button>
+    </header>
+    <main>
+      <section class="studio">
+        <div class="stage">
+          <div class="topline">
+            <div id="scenes" role="group" aria-label="场景">
+              <button>位移</button><button>弹出</button><button>切换</button>
+            </div>
+            <span id="elapsed"></span>
+          </div>
+          <div class="lane" aria-label="匀速对照">
+            <div class="legend"><b>A</b>匀速 <output></output></div>
+            <div class="track"></div>
+          </div>
+          <div class="lane" aria-label="自选曲线">
+            <div class="legend"><b>B</b><span id="selected">快速响应</span><output></output></div>
+            <div class="track"></div>
+          </div>
+          <div class="footnote">两组时长相同，拖动时间轴查看差异。</div>
+        </div>
+        <div class="player">
+          <button aria-label="从头播放" title="从头播放" id="restart">
+            <svg viewBox="0 0 24 24"><path d="M4 5v14M20 5 8 12l12 7z" /></svg>
+          </button>
+          <button aria-label="播放" id="play"></button>
+          <input type="range" id="seek" min="0" max="1000" value="320" aria-label="时间进度" />
+          <button id="rate" title="切换播放速度" aria-label="切换播放速度">1×</button>
+        </div>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>缓动曲线</h2>
+          <span class="hint">拖动两个控制点</span>
+        </div>
+        <div id="graph">
+          <svg preserveAspectRatio="none" viewBox="0 0 100 150" aria-hidden="true">
+            <path class="linear" d="M0 125 100 25" />
+            <path id="guides" />
+            <path id="curve" />
+            <path id="marker" />
+          </svg>
+          <i id="dot"></i>
+          <button class="handle" aria-label="起始控制点，用方向键微调"></button>
+          <button class="handle" aria-label="结束控制点，用方向键微调"></button>
+        </div>
+        <code></code>
+        <div id="presets" role="group" aria-label="预设"></div>
+        <label for="length">时长 <output id="ms"></output></label>
+        <input type="range" min="100" max="1200" step="10" id="length" aria-label="时长" />
+        <div class="advice"></div>
+      </aside>
+    </main>
+    <dialog>
+      <form method="dialog"><button>关闭</button></form>
+      <strong>选中后复制 CSS</strong>
+      <textarea aria-label="CSS 代码" readonly></textarea>
+    </dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Palette · 花砖拼贴工作室</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true">
+          <path fill="#ff603f" d="M2 2h9a7 7 0 0 1 7 7v9h-7a9 9 0 0 1-9-9Z" />
+          <path fill="#7056ff" d="M18 18v-7a9 9 0 0 1 9-9h7v9a7 7 0 0 1-7 7Z" />
+          <path fill="#178462" d="M2 34v-7a9 9 0 0 1 9-9h7v7a9 9 0 0 1-9 9Z" />
+          <circle cx="26" cy="26" r="8" fill="#ffbd24" />
+        </svg>
+        Palette
+      </div>
+      <h1>花砖拼贴工作室</h1>
+      <div class="history">
+        <button
+          id="undo"
+          data-icon="undo"
+          aria-label="撤销"
+          data-hint="撤销  ⌘ / Ctrl Z"
+          disabled
+        ></button>
+        <button
+          id="redo"
+          data-icon="redo"
+          aria-label="重做"
+          data-hint="重做  ⇧ ⌘ / Ctrl Z"
+          disabled
+        ></button>
+        <button
+          id="help"
+          data-icon="help"
+          aria-label="使用说明"
+          data-hint="使用说明"
+          aria-haspopup="dialog"
+        ></button>
+      </div>
+      <div class="menu">
+        <button
+          id="download"
+          data-icon="download"
+          aria-expanded="false"
+          aria-haspopup="menu"
+          aria-controls="formats"
+        >
+          导出<i data-symbol="down"></i>
+        </button>
+        <div id="formats" role="menu" aria-label="导出格式" hidden>
+          <button role="menuitem" data-type="png" tabindex="-1">
+            PNG 位图<span>1800 × 1200</span>
+          </button>
+          <button role="menuitem" data-type="svg" tabindex="-1">
+            SVG 矢量图<span>可缩放</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="workspace" aria-label="花砖画布">
+        <div class="canvas">
+          <div class="bar">
+            <span><i data-symbol="frame"></i> 1800 × 1200 px</span>
+            <button id="repeat" aria-pressed="false" data-icon="repeat">平铺预览</button>
+          </div>
+          <div id="paper">
+            <div id="tiles" role="group" aria-label="画布，方向键移动，回车选择"></div>
+            <div id="proof" hidden></div>
+          </div>
+        </div>
+        <div class="dock">
+          <div id="tools" role="toolbar" aria-label="拼贴工具">
+            <button
+              id="select"
+              data-icon="cursor"
+              aria-label="选择"
+              data-hint="选择  V"
+              aria-pressed="true"
+            ></button>
+            <button
+              id="brush"
+              data-icon="brush"
+              aria-label="印章"
+              data-hint="印章  B"
+              aria-pressed="false"
+            ></button>
+            <hr />
+            <button
+              id="rotate"
+              data-icon="rotate"
+              aria-label="顺时针旋转"
+              data-hint="顺时针旋转  R"
+            ></button>
+            <button
+              id="invert"
+              data-icon="swap"
+              aria-label="交换图案和底色"
+              data-hint="交换图案和底色  X"
+            ></button>
+            <hr />
+            <button id="shuffle" data-icon="shuffle" data-hint="生成新拼贴  S">随机拼贴</button>
+          </div>
+          <span id="hint" role="status"></span>
+        </div>
+      </section>
+      <aside aria-label="拼贴设置">
+        <section>
+          <div class="row">
+            <h2>花砖图案</h2>
+            <span id="position"></span>
+          </div>
+          <div id="shapes" role="group" aria-label="选择图案"></div>
+        </section>
+        <section>
+          <div class="row">
+            <h2>配色</h2>
+            <div class="menu">
+              <button id="theme" aria-controls="themes" aria-haspopup="menu" aria-expanded="false">
+                <span></span><i data-symbol="down"></i>
+              </button>
+              <div id="themes" role="menu" aria-label="全局配色" hidden></div>
+            </div>
+          </div>
+          <div id="colors" role="group" aria-label="设置当前花砖的图案色"></div>
+          <p id="colorText"></p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>花砖间距</h2>
+            <output id="value"></output>
+          </div>
+          <div id="spacing" role="radiogroup" aria-label="花砖间距">
+            <button role="radio" data-gap="0">无缝</button>
+            <button role="radio" data-gap="10">细缝</button>
+            <button role="radio" data-gap="26">宽缝</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <dialog aria-labelledby="guide">
+      <form method="dialog">
+        <div class="row">
+          <h2 id="guide">拼贴小抄</h2>
+          <button data-icon="close" aria-label="关闭"></button>
+        </div>
+        <p>
+          点选花砖，再换图案和颜色。选择与底色相同的色块会交换两种颜色。图形有旋转对称性时，旋转可能看不出变化。
+        </p>
+        <p>
+          切到印章后，拖过的花砖会印上所选图案和颜色。一次拖动只需撤销一次。平铺预览会重复显示四份拼贴，导出始终只保存一份。
+        </p>
+        <dl>
+          <dt>在画布和工具栏间切换</dt>
+          <dd>F6</dd>
+          <dt>切换选择、印章</dt>
+          <dd>V / B</dd>
+          <dt>旋转、交换颜色、随机拼贴</dt>
+          <dd>R / X / S</dd>
+          <dt>移动焦点、执行</dt>
+          <dd>方向键 / 回车</dd>
+          <dt>撤销、重做</dt>
+          <dd>⌘ 或 Ctrl + Z / ⇧ Z</dd>
+        </dl>
+        <p>最多撤销 60 步。刷新后重置，请及时导出作品。</p>
+      </form>
+    </dialog>
+  </body>
+</html>

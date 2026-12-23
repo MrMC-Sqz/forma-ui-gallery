@@ -1,0 +1,11 @@
+{
+  "name": "forma-gallery-checks",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "devDependencies": {
+    "highlight.js": "11.11.1",
+    "marked": "17.0.5",
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

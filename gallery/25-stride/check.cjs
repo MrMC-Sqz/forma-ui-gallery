@@ -1,0 +1,30 @@
+module.exports = async (page, assert) => {
+  const area = await page.locator('.display').boundingBox();
+  const x = area.x + area.width / 2,
+    y = area.y + area.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + Math.max(70, area.width / 5), y);
+  await page.mouse.up();
+  assert.equal(await page.textContent('#day'), 'Friday, Sep 11');
+  await page.click('#day1');
+  assert.equal(await page.textContent('#current0'), '4,250');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.textContent('#day'), 'Wednesday, Sep 9');
+  assert.equal(await page.textContent('#summary'), '3 of 3 goals met');
+  await page.click('#edit');
+  await page.click('#minus0');
+  assert.equal(await page.textContent('#goal0'), '9,000');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.textContent('#target0'), '10,000');
+  await page.click('#edit');
+  await page.click('#plus1');
+  await page.click('#save');
+  assert.equal(await page.textContent('#target1'), '50');
+  await page.click('#next');
+  assert.equal(await page.textContent('#target1'), '50');
+  await page.click('#edit');
+  await page.click('#restore');
+  await page.click('#save');
+  assert.equal(await page.textContent('#target1'), '45');
+};

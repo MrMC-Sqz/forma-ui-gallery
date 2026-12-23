@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Archive · 影像档案</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 34" fill="currentColor" aria-hidden="true">
+          <path d="M2 12 23 1l4 8-18 3-1 13ZM10 14l24-5 2 7H14v13Z" />
+          <path d="M16 18H41V34H16Z" /></svg
+        >Archive
+      </div>
+      <span>影像档案</span>
+      <nav aria-label="选择影像集合">
+        <button id="library" aria-pressed="true">作品集 <b id="total"></b></button>
+        <button id="trash" aria-pressed="false">回收站 <b id="bin"></b></button>
+      </nav>
+    </header>
+    <main>
+      <section id="view" aria-label="作品详情">
+        <figure><img id="photo" src="../23-lumen/alps.webp" alt="日落时的多洛米蒂山脉" /></figure>
+        <section id="label">
+          <div class="select">
+            <p class="count"><span id="position"></span><span id="collection"></span></p>
+            <div class="arrows">
+              <button id="prev" aria-label="上一张">
+                <svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></svg>
+              </button>
+              <button id="next" aria-label="下一张">
+                <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="heading" aria-live="polite" aria-atomic="true">
+            <h1 id="name" lang="en"></h1>
+            <p id="place"></p>
+          </div>
+          <dl>
+            <div>
+              <dt>摄影师</dt>
+              <dd id="artist"></dd>
+            </div>
+            <div>
+              <dt>分辨率</dt>
+              <dd id="dimensions"></dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <button class="primary" id="move">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 6H21M9 6V3H15V6M5 6L6 19Q6 21 8 21H16Q18 21 18 19L19 6M10 10V17M14 10V17" /></svg
+              >移至回收站
+            </button>
+            <button class="primary" id="restore" hidden>
+              <svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h12a5 5 0 0 1 0 10H9" /></svg>恢复作品
+            </button>
+            <button id="delete" hidden>永久删除</button>
+          </div>
+        </section>
+      </section>
+      <section id="empty" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M6 17L38 5 44 19M16 19H60V52H16ZM16 42L31 29 39 36 45 31 60 45M6 17 14 40" />
+          <circle cx="49" cy="26" r="2.5" />
+        </svg>
+        <h2 id="emptyTitle"></h2>
+        <p id="emptyHint"></p>
+        <button class="primary" id="other"></button>
+      </section>
+      <div id="film" role="group" aria-label="缩略图"></div>
+    </main>
+    <footer><span id="status" role="status"></span><span>本页演示，原文件不受影响</span></footer>
+    <div id="toast" hidden>
+      <span id="feedback" role="status"></span>
+      <button id="undo">撤销</button>
+      <button id="close" aria-label="关闭提示">×</button>
+    </div>
+    <dialog id="confirm" aria-labelledby="question" aria-describedby="warning">
+      <img id="mini" alt="" />
+      <h2 id="question"></h2>
+      <p id="warning">删除后无法在本次浏览中恢复。此操作仅影响本页演示，不会删除本地照片。</p>
+      <div>
+        <button id="cancel" autofocus>取消</button>
+        <button id="destroy">永久删除</button>
+      </div>
+    </dialog>
+  </body>
+</html>

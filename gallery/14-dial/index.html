@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nodal — M-08 Pocket Sequencer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 46 32" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="6" fill="none">
+            <path
+              d="M3 29V13a10 10 0 0 1 20 0V29M13 29V13a10 10 0 0 1 20 0V29M23 29V13a10 10 0 0 1 20 0V29"
+            />
+          </g></svg
+        >Nodal
+      </div>
+      <span>Electronic instruments</span>
+      <button id="reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4V10H10M4 10a8 8 0 1 1 1.1 6.3" /></svg>Reset
+      </button>
+      <button id="guide"><span>?</span> Guide</button>
+    </header>
+    <main>
+      <section class="unit" aria-labelledby="model">
+        <div class="case">
+          <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+          <div class="upper">
+            <div class="identity">
+              <div>
+                <h1 id="model">M–08</h1>
+                <p>Pocket sequencer</p>
+              </div>
+              <div class="grille" aria-hidden="true"></div>
+            </div>
+            <div class="monitor">
+              <div class="lcd">
+                <div class="readout">
+                  <div><strong id="speed">108</strong> BPM</div>
+                  <span id="state">STOP</span>
+                  <div>TONE <strong id="timbre">62</strong></div>
+                </div>
+                <svg
+                  viewBox="0 0 292 70"
+                  preserveAspectRatio="none"
+                  class="graph"
+                  aria-label="Oscillator shape"
+                >
+                  <defs>
+                    <pattern id="grid" width="14.6" height="14" patternUnits="userSpaceOnUse">
+                      <path d="M0 2V0H2" fill="none" stroke="currentColor" stroke-width=".9" />
+                    </pattern>
+                  </defs>
+                  <path fill="url(#grid)" opacity=".55" d="M0 0H292V70H0Z" />
+                  <path
+                    d="M0 35H292"
+                    stroke="currentColor"
+                    stroke-width=".8"
+                    stroke-dasharray="2 4"
+                    opacity=".45"
+                  />
+                  <path
+                    id="wave"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <div class="pattern">
+                  <span id="bank">A / DRIFT</span>
+                  <div id="map" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <div class="dial-block">
+              <span class="caption" id="tempoName">Tempo</span>
+              <div class="ring">
+                <div
+                  class="dial"
+                  id="tempo"
+                  tabindex="0"
+                  role="slider"
+                  aria-labelledby="tempoName"
+                  aria-valuemin="60"
+                  aria-valuemax="180"
+                  aria-valuenow="108"
+                  aria-describedby="gesture"
+                >
+                  <div class="edge"></div>
+                  <div class="face"></div>
+                  <i class="needle"></i>
+                </div>
+              </div>
+            </div>
+            <div class="dial-block">
+              <span class="caption" id="toneName">Tone</span>
+              <div class="ring">
+                <div
+                  class="dial"
+                  id="tone"
+                  tabindex="0"
+                  role="slider"
+                  aria-labelledby="toneName"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="62"
+                  aria-describedby="gesture"
+                >
+                  <div class="edge"></div>
+                  <div class="face"></div>
+                  <i class="needle"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <section class="keyboard" aria-label="Transport and step keys">
+            <button class="key transport" id="play" aria-label="Play" aria-pressed="false">
+              <span class="cap"
+                ><svg viewBox="0 0 32 28" aria-hidden="true">
+                  <path id="playIcon" d="M7 3 27 14 7 25Z" /></svg></span
+              ><span class="legend">Play</span>
+            </button>
+            <button class="key transport" id="pattern" aria-label="Next pattern">
+              <span class="cap"
+                ><svg viewBox="0 0 32 28" aria-hidden="true">
+                  <path
+                    d="M1 17H9V9H17V21H25V13H31"
+                    stroke="currentColor"
+                    fill="none"
+                    stroke-width="3"
+                  /></svg></span
+              ><span class="legend">Pattern</span>
+            </button>
+          </section>
+        </div>
+      </section>
+      <p class="feedback" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <div id="gesture">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V22M7 7L12 2 17 7M7 17 12 22 17 17" /></svg>
+        Drag dials
+      </div>
+      <div class="desktop"><kbd>Shift</kbd> Fine tune</div>
+      <div class="desktop"><kbd>1–8</kbd> Toggle steps</div>
+      <div class="desktop"><kbd>Space</kbd> Play / stop</div>
+      <div class="mobile">Tap keys to edit</div>
+    </footer>
+    <dialog aria-labelledby="guideTitle">
+      <div class="sheet">
+        <button id="close" aria-label="Close">×</button>
+        <p>NODAL &nbsp; / &nbsp; M–08</p>
+        <h2 id="guideTitle">Quick guide</h2>
+        <dl>
+          <dt>Start the loop</dt>
+          <dd>
+            Press the orange key or Space to play or stop. Sound starts only when you play. Lower your device
+            volume first.
+          </dd>
+          <dt>Edit the sequence</dt>
+          <dd>
+            Press 1–8 or tap a step to toggle its note. A lit key is enabled. Press Pattern or P to cycle
+            through three editable loops.
+          </dd>
+          <dt>Shape the sound</dt>
+          <dd>
+            Drag up or right for faster tempo and brighter tone. Drag down or left to reverse. Hold Shift for
+            precision. Tap either half of a dial to step down or up.
+          </dd>
+          <dt>Keyboard</dt>
+          <dd>
+            Focus a dial with Tab. Use arrows for single steps, Page Up and Page Down for tens, Home and End
+            for the limits. On a focused key, Space presses that key.
+          </dd>
+          <dt>Reset</dt>
+          <dd>Stop playback and restore all three original loops and both dials.</dd>
+        </dl>
+      </div>
+    </dialog>
+  </body>
+</html>

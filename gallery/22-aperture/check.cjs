@@ -1,0 +1,41 @@
+module.exports = async (page, assert) => {
+  const at = (s) => page.locator(s);
+  const angle = () => at("#viewer").getAttribute("aria-valuenow");
+  assert.equal(await at("#finish").textContent(), "冰川蓝");
+  const active = await at("canvas").isVisible();
+  if (active) {
+    const a = await angle();
+    await at("#viewer").press("ArrowLeft");
+    assert.notEqual(await angle(), a);
+    const r = await at("#viewer").boundingBox();
+    await page.mouse.move(r.width / 2, r.y + r.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(r.width * 0.65, r.y + r.height / 2, { steps: 5 });
+    await page.mouse.up();
+    assert(+(await angle()) > 0);
+  }
+  await at('[data-mode="1"]').click();
+  await at('[data-mode="2"]').click();
+  await at('[data-mode="0"]').click();
+  if (active) await page.waitForFunction(() => Math.abs(pose[0] + 0.43) < 0.001 && pose[2] < 0.001);
+  await at('main [data-paint="2"]').click();
+  await at("#custom").click();
+  await at('dialog [data-paint="0"]').click();
+  await at('[data-space="256"]').click();
+  assert.match(await at("#total").textContent(), /4,999/);
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelector("#finish").textContent === "深空黑");
+  await at("#custom").click();
+  assert.match(await at("#total").textContent(), /4,499/);
+  await at('[data-space="256"]').click();
+  await at("#confirm").click();
+  assert.match(await at("#finish").textContent(), /深空黑 · 256 GB/);
+  await at("#spec").click();
+  assert(await at("#specs").isVisible());
+  await at("#close").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await at('[data-mode="1"]').click();
+  assert.equal(await at('[data-mode="1"]').getAttribute("aria-pressed"), "true");
+  if (active) assert.equal(await angle(), "-61");
+  else await page.waitForFunction(() => document.querySelector("#fallback").naturalWidth > 0);
+};

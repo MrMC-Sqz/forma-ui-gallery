@@ -1,0 +1,21 @@
+module.exports = async (page, assert) => {
+  const on = async (name) => (await page.getAttribute('#' + name, 'aria-checked')) === 'true';
+  assert.ok(await on('fan'));
+  await page.locator('#night').press('Space');
+  assert.ok(await on('night'));
+  await page.click('#lamp');
+  assert.ok(await on('lamp'));
+  await page.locator('#shade').press('Enter');
+  assert.ok(await on('shade'));
+  await page.click('#routine');
+  await page.waitForSelector('#routine[aria-busy=false]');
+  assert.deepEqual(await Promise.all(['night', 'lamp', 'shade', 'fan'].map(on)), [false, false, false, true]);
+  await page.click('#routine');
+  await page.waitForSelector('body.night');
+  await page.click('#fan');
+  assert.equal(await page.getAttribute('#routine', 'aria-busy'), 'false');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.click('#routine');
+  assert.ok(!(await on('night')));
+  assert.ok(await on('fan'));
+};

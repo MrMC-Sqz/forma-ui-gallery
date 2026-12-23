@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mono Club — Coastal Sketches</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 60 40" role="presentation">
+          <g stroke="currentColor" fill="none" stroke-width="4">
+            <ellipse cx="14" cy="20" rx="8" ry="18" transform="rotate(18 14 20)" />
+            <ellipse cx="29" cy="20" rx="8" ry="18" transform="rotate(18 29 20)" />
+            <ellipse cx="44" cy="20" rx="8" ry="18" transform="rotate(18 44 20)" />
+          </g></svg
+        >Mono Club
+      </div>
+      <span class="edition">LISTENING ROOM &nbsp; / &nbsp; VOL. 01</span>
+      <div class="loudness">
+        <button id="mute" aria-label="Mute" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9H7L13 4V20L7 15H3Z" />
+            <path class="wave" d="M16 8Q20 12 16 16M19 5Q25 12 19 19" />
+            <path class="cross" d="M16 9L22 15M22 9L16 15" />
+          </svg>
+        </button>
+        <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="55" />
+      </div>
+    </header>
+    <main>
+      <div class="art" aria-label="Coastal Sketches vinyl album">
+        <div class="vinyl" aria-hidden="true">
+          <div class="grooves"></div>
+          <div class="label"><span>MONO CLUB</span><b>MC</b><small>33 ⅓ &nbsp; A</small></div>
+        </div>
+        <div class="sleeve">
+          <svg
+            viewBox="0 0 500 500"
+            role="img"
+            aria-label="A sailboat in the evening sun, under Mount Fuji."
+          >
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1">
+                <stop stop-color="#d64322" />
+                <stop offset=".68" stop-color="#f77830" />
+                <stop offset="1" stop-color="#ffbd5a" />
+              </linearGradient>
+              <linearGradient id="lake" x2="0" y2="1">
+                <stop stop-color="#faac54" />
+                <stop offset=".5" stop-color="#e66630" />
+                <stop offset="1" stop-color="#9f321e" />
+              </linearGradient>
+              <g id="pine">
+                <path
+                  d="M0 0 -4 16 -1 15 -8 25 -4 24 -11 33 -4 32 -15 43 -6 41 -17 52 -1 50 0 69 2 69 1 49 15 52 6 44 14 45 5 34 11 36 4 25 9 27 2 16 5 17Z"
+                />
+              </g>
+            </defs>
+            <path fill="url(#sky)" d="M0 0H500V325H0Z" />
+            <circle fill="#ffe9ad" cx="292" cy="193" r="98" />
+            <path
+              fill="#fed584"
+              d="M94 206H203L141 209H84ZM405 159H506V163H430ZM450 137H500V138H457ZM190 219H251L210 222Z"
+            />
+            <path
+              fill="#7b3426"
+              d="M42 273L101 252 130 254 213 221 267 252 375 264 500 231V323H42Z"
+            />
+            <path
+              fill="#203437"
+              d="M108 279Q212 257 276 211L329 171 356 167Q381 195 430 227L500 250V326H120Z"
+            />
+            <path
+              fill="#f2d6a5"
+              d="M262 222 329 171 356 167 390 198 369 189 390 211 359 192 357 205 342 187 330 195 331 187 315 201 318 193 287 214 303 198Z"
+            />
+            <path
+              fill="#3d5251"
+              d="M317 201 272 236 213 257 265 236 226 249 281 224ZM330 215 291 241 323 225 345 198Z"
+            />
+            <path
+              fill="#162428"
+              d="M63 240 130 259 154 259 222 282 249 280 277 290 326 285 364 269 401 262 463 230 500 228V323H63Z"
+            />
+            <path fill="url(#lake)" d="M0 290H500V500H0Z" />
+            <g id="ripples"></g>
+            <path
+              fill="#20292a"
+              d="M500 274 403 288 369 300 321 301 321 305 500 307ZM65 277 177 287 245 295 80 296Z"
+            />
+            <g transform="translate(338 321)">
+              <path fill="#f8e0a9" d="M0 0V46L-27 44Q-15 31 0 0ZM3 13 18 45 3 44Z" />
+              <path fill="#18282b" d="M1 -5H3V48H26L14 53 -22 53 -34 47H1Z" />
+              <path fill="#693327" d="M-21 55H22L1 59 -15 58ZM0 62H15L-4 63Z" />
+            </g>
+            <g fill="#132729">
+              <path d="M46 298 129 337 150 379 220 400 280 438 335 455 436 467 500 437V500H46Z" />
+              <use href="#pine" transform="translate(85 190) scale(3.5)" />
+              <use href="#pine" transform="translate(124 250) scale(2.3)" />
+              <use href="#pine" transform="translate(169 300) scale(2.4)" />
+              <use href="#pine" transform="translate(202 341) scale(1.6)" />
+              <use href="#pine" transform="translate(237 377) scale(1.3)" />
+              <use href="#pine" transform="translate(282 395) scale(1.2)" />
+              <use href="#pine" transform="translate(310 416) scale(.9)" />
+              <use href="#pine" transform="translate(472 369) scale(2.1)" />
+              <use href="#pine" transform="translate(420 418) scale(.9)" />
+            </g>
+            <g fill="none" stroke="#2c2d22" stroke-width="1.6">
+              <path
+                d="M375 101q8-4 14 1q5-8 12-8M404 82q7-3 12 2q4-6 9-6M408 120q5-3 9 0q4-5 7-5"
+              />
+            </g>
+            <g fill="#fff0c9" font-family="Georgia,serif">
+              <text x="114" y="58" font-size="45" font-style="italic" letter-spacing="-1.5">
+                Coastal Sketches
+              </text>
+              <text x="118" y="86" font-size="14" font-family="Arial,sans-serif" letter-spacing="5">
+                NAO HARU TRIO
+              </text>
+              <text
+                x="117"
+                y="475"
+                font-size="11"
+                font-family="Courier New,monospace"
+                letter-spacing="2"
+              >
+                STEREO · MC-001
+              </text>
+            </g>
+          </svg>
+          <div class="obi" lang="ja">
+            <b>夕凪</b><span>海辺のスケッチ</span><small>モノクラブ</small><i>33⅓</i>
+          </div>
+        </div>
+      </div>
+      <section class="deck" aria-label="Player">
+        <div class="eyebrow"><span id="status">ON THE TURNTABLE</span><span>SIDE A</span></div>
+        <h1 id="track" aria-live="polite">Golden Hour</h1>
+        <p class="artist">Nao Haru Trio &nbsp; · &nbsp; Coastal Sketches</p>
+        <input
+          id="seek"
+          aria-label="Track position"
+          type="range"
+          min="0"
+          max="40"
+          step=".1"
+          value="0"
+        />
+        <div class="clock"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+        <div class="controls">
+          <button id="previous" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" class="solid"><path d="M5 4h2v16H5zM20 4 8 12 20 20Z" /></svg>
+          </button>
+          <button id="play" aria-label="Play">
+            <svg viewBox="0 0 24 24" class="solid"><path id="symbol" d="M6 3 21 12 6 21Z" /></svg>
+          </button>
+          <button id="next" aria-label="Next track">
+            <svg viewBox="0 0 24 24" class="solid"><path d="M17 4h2v16h-2zM4 4 16 12 4 20Z" /></svg>
+          </button>
+          <button id="repeat" aria-label="Repeat track" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 11V9Q3 5 7 5H20M16 1 20 5 16 9M21 13V15Q21 19 17 19H4M8 15 4 19 8 23" />
+            </svg>
+          </button>
+        </div>
+        <div class="tracks" role="group" aria-label="Track list"></div>
+        <p id="error" role="alert" hidden>
+          Audio is unavailable. Check your browser audio settings and try again.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <span>MC–001 &nbsp; / &nbsp; STEREO</span><i aria-hidden="true"></i
+      ><span>33 ⅓ RPM &nbsp; · &nbsp; LP</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,647 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #102347;
+  --blue: #5644e9;
+  --max: 1140px;
+  color: var(--ink);
+  font:
+    16px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+body {
+  margin: 0;
+  background: #fff;
+  isolation: isolate;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button {
+  font-weight: 580;
+  transition:
+    opacity 0.2s,
+    box-shadow 0.2s;
+}
+button:hover {
+  opacity: 0.8;
+}
+:focus-visible {
+  outline: 3px solid #00acff;
+  outline-offset: 4px;
+}
+
+/* 斜切色带在文字侧逐渐隐去，作为深色面板的背景。 */
+.spectrum {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 750px;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spectrum > div {
+  position: absolute;
+  inset: -60px -10% 0 0;
+  background:
+    radial-gradient(ellipse 22% 27% at 80% 41%, #ff7877 0%, transparent 86%),
+    radial-gradient(ellipse 30% 46% at 59% 19%, #ffe77d 0%, #ffb683 31%, transparent 73%),
+    radial-gradient(ellipse 38% 45% at 38% 15%, #76f6fa 12%, #b8fcff 33%, transparent 70%),
+    radial-gradient(ellipse 28% 41% at 82% 10%, #43bcff 0%, #6c66fe 37%, transparent 80%),
+    linear-gradient(116deg, #fff 25%, #7ddfff 34%, #9383ff 50%, #6136f6 68%, #ec5af1 82%, #ff8963);
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 0 24%);
+  mask-image: linear-gradient(105deg, transparent 14%, #0001 30%, #000 59%);
+}
+.spectrum > div:before,
+.spectrum > div:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(153deg, transparent 39%, #fff7 51%, #ffffff00 65%);
+  clip-path: polygon(43% 40%, 100% 9%, 100% 23%, 60% 58%);
+}
+.spectrum > div:after {
+  clip-path: polygon(33% 0, 100% 41%, 100% 66%, 46% 29%);
+  background: linear-gradient(120deg, transparent 41%, #ffffff80 60%, #ffffff04 78%);
+}
+
+/* 导航、主区和底部标记共用左右边界。 */
+header,
+main,
+footer {
+  margin: auto;
+  width: min(88%, var(--max));
+}
+header,
+nav,
+.brand,
+.kicker,
+.actions,
+footer,
+.merchant,
+.methods,
+.dash-top,
+.dash-top b,
+.dash-bot {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 94px;
+  gap: 80px;
+  font-size: 15px;
+}
+.brand {
+  font-size: 33px;
+  font-weight: 780;
+  letter-spacing: -1.2px;
+  gap: 7px;
+}
+.brand svg {
+  width: 33px;
+}
+nav {
+  gap: 37px;
+}
+header .launch {
+  margin-left: auto;
+  background: #ffffffc9;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+button span {
+  margin-left: 6px;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+button:hover span {
+  transform: translateX(3px);
+}
+main {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  align-items: center;
+  min-height: clamp(570px, 75vh, 760px);
+  padding: 42px 0 69px;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+}
+.kicker {
+  font-size: 14px;
+  color: #423ba6;
+  gap: 9px;
+  font-weight: 560;
+  margin: 0 0 22px;
+  width: max-content;
+  max-width: 100%;
+  position: relative;
+}
+.kicker b {
+  background: #eeedff;
+  color: #6450f2;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+.kicker button {
+  font-size: 18px;
+}
+.kicker button:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+h1 {
+  font-size: clamp(58px, 7.25vw, 100px);
+  margin: 0;
+  line-height: 0.97;
+  letter-spacing: -0.046em;
+  font-weight: 650;
+}
+em {
+  font-style: normal;
+  background: linear-gradient(100deg, #4c5aff 10%, #ad46da 65%, #ff695e);
+  background-clip: text;
+  color: transparent;
+}
+.intro {
+  font-size: clamp(17px, 1.47vw, 20px);
+  max-width: 440px;
+  color: #4b5f7e;
+  line-height: 1.55;
+  margin: 24px 0 28px;
+  letter-spacing: -0.014em;
+}
+.actions {
+  gap: 26px;
+  font-size: 16px;
+}
+.primary {
+  padding: 14px 22px;
+  background: var(--ink);
+  color: white;
+  border-radius: 50px;
+  box-shadow: 0 4px 9px #2b486624;
+}
+.docs {
+  color: var(--blue);
+}
+.docs span {
+  font-size: 24px;
+  vertical-align: -1px;
+}
+
+/* 深色统计面板在后，收银台在前，聚焦后回正。 */
+.demo {
+  position: relative;
+  min-width: 0;
+}
+.stack {
+  width: 552px;
+  height: 480px;
+  position: relative;
+}
+.dash,
+.checkout {
+  box-shadow:
+    0 40px 85px -30px #2a23686b,
+    0 12px 30px -12px #2a23662e;
+  position: absolute;
+  border-radius: 20px;
+}
+.dash {
+  background: linear-gradient(125deg, #414285, #181842 90%);
+  color: white;
+  right: -28px;
+  top: 5px;
+  width: 404px;
+  padding: 20px 24px 25px;
+  transform: rotate(6deg);
+  border: 1px solid #ffffff80;
+}
+.dash-top,
+.dash-bot {
+  justify-content: space-between;
+}
+.dash-top b {
+  gap: 8px;
+  font-size: 14px;
+}
+.dash-top i {
+  font-size: 21px;
+  font-style: normal;
+}
+.dash-top span {
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+.dash p,
+.dash-bot {
+  font-size: 12px;
+  color: #cdcfee;
+}
+.dash p {
+  margin: 14px 0 4px;
+}
+.dash svg {
+  width: 100%;
+  overflow: visible;
+  display: block;
+}
+.total {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+.total b {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #85f6da;
+  background: #67fad21c;
+  padding: 4px 6px;
+  border-radius: 7px;
+  vertical-align: 5px;
+}
+.checkout {
+  background: white;
+  top: 132px;
+  left: 12px;
+  padding: 23px 25px 18px;
+  width: 310px;
+  transform: rotate(-4deg);
+  border: 1px solid #1322750e;
+  font-size: 14px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s;
+}
+.checkout:focus-within,
+.checkout:hover {
+  transform: none;
+  box-shadow:
+    0 28px 80px -20px #26216266,
+    0 2px 10px #30246020;
+}
+.merchant {
+  gap: 11px;
+  font-weight: 620;
+}
+.merchant i {
+  display: grid;
+  place-items: center;
+  background: #ede9ff;
+  color: #6b4df1;
+  font-size: 30px;
+  font-style: normal;
+  border-radius: 10px;
+  width: 39px;
+  height: 39px;
+}
+.merchant select {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 550;
+  background: #f5f6fa;
+  padding: 6px;
+  border-radius: 6px;
+}
+small {
+  display: block;
+  color: #5e6e89;
+  font-weight: 430;
+}
+.merchant small {
+  margin-top: 2px;
+}
+.price {
+  font-size: 35px;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+  margin: 16px 0;
+}
+.methods {
+  gap: 9px;
+}
+.methods button {
+  border: 1px solid #d8deea;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  height: 39px;
+  font-size: 13px;
+}
+.methods svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+.methods [aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 0.6px var(--blue);
+  background: #f8f7ff;
+}
+.detail {
+  margin: 18px 0 16px;
+}
+.detail small {
+  color: #314465;
+  font-weight: 520;
+  margin-bottom: 6px;
+}
+.fields {
+  border: 1px solid #d8deea;
+  border-radius: 7px;
+  line-height: 35px;
+  font-size: 13px;
+  color: #324567;
+  font-variant-numeric: tabular-nums;
+}
+.fields div {
+  border-bottom: 1px solid #d8deea;
+  padding: 0 11px;
+}
+.fields b {
+  float: right;
+  color: #2e4490;
+  font-style: italic;
+}
+.fields span {
+  display: inline-block;
+  width: 50%;
+  padding-left: 11px;
+}
+.fields span + span {
+  border-left: 1px solid #d8deea;
+}
+#walletInfo .fields {
+  text-align: center;
+}
+#pay,
+#again {
+  padding: 12px;
+  width: 100%;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 7px;
+}
+.notice {
+  text-align: center;
+  margin-top: 12px;
+  color: #66738b;
+  font-size: 11px;
+}
+#receipt {
+  text-align: center;
+  min-height: 280px;
+  padding: 40px 0 10px;
+}
+#receipt span {
+  font-size: 35px;
+  color: #008067;
+  background: #d4faf2;
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+#receipt p {
+  margin: 20px auto 32px;
+}
+footer {
+  border-top: 1px solid #e4e9f2;
+  padding: 34px 0 40px;
+  justify-content: space-between;
+  color: #475a7b;
+  gap: 28px;
+  font-size: clamp(18px, 2.2vw, 32px);
+  font-weight: 710;
+  letter-spacing: -0.04em;
+}
+.f2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+.f3 {
+  font-weight: 820;
+  letter-spacing: -0.08em;
+}
+.f3 span {
+  font-weight: 450;
+}
+.f4 {
+  font-size: 0.64em;
+  letter-spacing: 0.01em;
+}
+.f5 {
+  font:
+    500 1.08em Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+sup {
+  font-size: 0.42em;
+}
+
+/* 说明与沙盒价格使用原生对话框。 */
+dialog {
+  border: 0;
+  color: var(--ink);
+  padding: 36px;
+  border-radius: 22px;
+  width: min(420px, 90%);
+  box-shadow: 0 20px 55px #111a412f;
+}
+dialog::backdrop {
+  background: #0d1b4b7a;
+  backdrop-filter: blur(7px);
+}
+#close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 26px;
+}
+dialog h2 {
+  margin-top: 0;
+}
+dialog p {
+  color: #4c5977;
+  line-height: 1.5;
+}
+pre {
+  background: #f3f5ff;
+  color: #483bac;
+  border-radius: 8px;
+  line-height: 2;
+  padding: 14px;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+/* 双栏缩放至临界宽度后，改为文字在上、演示在下。 */
+@media (max-width: 1320px) {
+  .stack {
+    zoom: 0.92;
+  }
+}
+@media (max-width: 1180px) {
+  .stack {
+    zoom: 0.81;
+  }
+}
+@media (max-width: 1040px) {
+  .stack {
+    zoom: 0.72;
+  }
+  .intro {
+    max-width: 90%;
+  }
+  header {
+    gap: 36px;
+  }
+  nav {
+    gap: 23px;
+  }
+}
+@media (max-width: 930px) {
+  .stack {
+    zoom: 0.65;
+  }
+  main {
+    grid-template-columns: 50% 50%;
+  }
+  h1 {
+    font-size: 7.3vw;
+  }
+}
+@media (max-width: 790px) {
+  header {
+    gap: 12px;
+    height: 75px;
+  }
+  .brand {
+    font-size: 28px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  header .launch {
+    font-size: 13px;
+    padding: 10px 13px;
+  }
+  nav {
+    display: none;
+  }
+  main {
+    display: block;
+    padding: 36px 0 38px;
+  }
+  .kicker {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+  h1 {
+    font-size: clamp(50px, 13vw, 78px);
+  }
+  h1 br:first-child {
+    display: block;
+  }
+  .spectrum {
+    height: 580px;
+    top: 385px;
+  }
+  .spectrum > div {
+    mask-image: none;
+    inset: 0;
+    clip-path: polygon(0 31%, 100% 14%, 100% 90%, 0 73%);
+  }
+  .intro {
+    max-width: 460px;
+    font-size: 16px;
+    margin: 20px 0;
+  }
+  .actions {
+    font-size: 14px;
+    gap: 18px;
+  }
+  .primary {
+    padding: 13px 16px;
+  }
+  .demo {
+    margin: 58px auto 5px;
+    width: 100%;
+    max-width: 500px;
+  }
+  .stack {
+    zoom: 1;
+    width: 100%;
+    height: 470px;
+  }
+  .dash {
+    width: 88%;
+    right: 0;
+    top: 0;
+    padding: 12px 16px 20px;
+    transform: rotate(4deg);
+  }
+  .dash p {
+    margin: 5px 0;
+  }
+  .total {
+    font-size: 22px;
+  }
+  .checkout {
+    left: 0;
+    top: 105px;
+    transform: rotate(-2deg);
+    padding: 16px 19px;
+    width: min(300px, 91%);
+  }
+  .price {
+    margin: 12px 0;
+    font-size: 30px;
+  }
+  footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 21px;
+  }
+}
+@media (max-width: 370px) {
+  .total b {
+    font-size: 10px;
+  }
+  .actions {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .fields {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

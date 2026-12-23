@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Strata · 湖畔天气</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="air" x2="0" y2="1">
+          <stop stop-color="var(--sky)" />
+          <stop offset=".63" stop-color="var(--haze)" />
+        </linearGradient>
+        <linearGradient id="water" x2=".07" y2="1">
+          <stop stop-color="var(--haze)" />
+          <stop offset=".32" stop-color="var(--lake)" />
+          <stop offset="1" stop-color="var(--near)" />
+        </linearGradient>
+        <radialGradient id="light">
+          <stop stop-color="var(--sun)" />
+          <stop offset=".18" stop-color="var(--sun)" stop-opacity=".6" />
+          <stop offset="1" stop-color="var(--sun)" stop-opacity="0" />
+        </radialGradient>
+        <filter id="paper">
+          <feTurbulence baseFrequency=".58" numOctaves="3" stitchTiles="stitch" />
+        </filter>
+        <filter id="blur"><feGaussianBlur stdDeviation="13" /></filter>
+        <path id="bird" d="M0 0q6 -4 14 1q5 -6 13 -7q-7 2 -13 11q-6 -6 -14 -5Z" />
+      </defs>
+      <path fill="url(#air)" d="M0 0h1440v900H0z" />
+      <g fill="var(--sun)" filter="url(#blur)" opacity=".36">
+        <path
+          d="M-90 150Q-20 40 110 153Q205 164 340 207Q160 178 -90 182 M950 260Q1170 210 1216 220Q1430 147 1540 179V250Z"
+        />
+        <ellipse cx="680" cy="350" rx="240" ry="9" />
+      </g>
+      <g id="orb">
+        <circle r="350" fill="url(#light)" />
+        <circle r="76" fill="#fffde6" />
+      </g>
+      <g fill="var(--far)" opacity=".8">
+        <use href="#bird" x="776" y="252" />
+        <use href="#bird" transform="translate(720 288) scale(.74)" />
+        <use href="#bird" transform="translate(825 290) scale(.65)" />
+      </g>
+      <g id="ridges"></g>
+      <path d="M0 517H1440V900H0Z" fill="url(#water)" />
+      <g id="ripples"></g>
+      <g id="shore"></g>
+      <path
+        d="M0 0H1440V900H0Z"
+        filter="url(#paper)"
+        opacity=".105"
+        style="mix-blend-mode: soft-light"
+      />
+    </svg>
+    <main>
+      <header>
+        <span class="brand"
+          ><svg viewBox="0 0 40 36">
+            <path d="M2 24Q18 5 38 24 M2 30Q18 11 38 30 M6 16a14 14 0 0 1 28 0" /></svg
+          >Strata</span
+        >
+        <span class="edition">天气手记　/　模拟数据</span>
+        <div id="unit" role="group" aria-label="温度单位">
+          <button aria-pressed="true">°C</button><button aria-pressed="false">°F</button>
+        </div>
+      </header>
+      <div class="hero">
+        <div class="place">
+          <select aria-label="选择地点">
+            <option>科莫湖 · 意大利</option>
+            <option>西湖 · 中国</option>
+            <option>日内瓦湖 · 瑞士</option>
+          </select>
+        </div>
+        <div id="temp" aria-live="polite"></div>
+        <div id="summary"></div>
+      </div>
+      <div class="panels">
+        <section>
+          <div class="label">
+            <h2>逐时预报</h2>
+            <span id="time"></span>
+          </div>
+          <div id="hours"></div>
+          <svg id="chart" viewBox="0 0 600 58" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </section>
+        <section>
+          <div class="label">
+            <h2>湖畔实况</h2>
+            <span>本地时间</span>
+          </div>
+          <dl></dl>
+        </section>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

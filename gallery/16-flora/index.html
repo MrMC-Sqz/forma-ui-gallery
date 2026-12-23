@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Florilegium · 花影画室</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="signature">
+        <svg viewBox="-24 -24 48 48" aria-hidden="true" id="flower"></svg>Florilegium
+      </div>
+      <small>STILL LIFE &nbsp; / &nbsp; 1716 — 1890</small>
+      <button class="text" id="about">关于本展 <i>+</i></button>
+    </header>
+    <main>
+      <section class="label" aria-live="polite" aria-atomic="true">
+        <small class="figure"></small>
+        <h1 lang="en"></h1>
+        <p class="artist"></p>
+        <button id="details" class="text">
+          欣赏全画 <svg viewBox="0 0 24 24"><path d="M4 20 19 5H6M19 5v13" /></svg>
+        </button>
+      </section>
+      <div class="stage">
+        <button id="painting" aria-label="局部放大，开启后用方向键移动放大镜" aria-pressed="false">
+          <span id="images"></span>
+          <span class="lens"
+            ><span><img alt="" /></span
+          ></span>
+          <span class="ring"></span>
+        </button>
+        <span class="plate-id"></span>
+        <span class="instruction" id="instruction">轻点画面查看笔触</span>
+      </div>
+      <nav aria-label="选择画作"></nav>
+      <div class="turn">
+        <button aria-label="上一幅" id="prev">
+          <svg viewBox="0 0 32 20"><path d="M30 10H2L11 1M2 10l9 9" /></svg>
+        </button>
+        <span class="number"></span>
+        <button aria-label="下一幅" id="next">
+          <svg viewBox="0 0 32 20"><path d="M2 10H30L21 1M30 10l-9 9" /></svg>
+        </button>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <div id="full"></div>
+      <article>
+        <small>FLORILEGIUM</small>
+        <h2 id="title"></h2>
+        <div id="notes"></div>
+      </article>
+    </dialog>
+  </body>
+</html>

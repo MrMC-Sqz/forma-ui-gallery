@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Postcard OS · A pixel travel diary</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="scene.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main aria-label="Postcard desktop">
+      <nav id="shortcuts" aria-label="Applications"></nav>
+      <section id="view" class="window" aria-label="Postcards">
+        <div class="viewer">
+          <div class="location"><strong id="file"></strong><span>240 × 148 px</span></div>
+          <canvas
+            width="240"
+            height="148"
+            role="img"
+            aria-label="A train crosses an ocean bay in front of a mountain at sunset."
+          ></canvas>
+          <div class="bar">
+            <button id="prev" aria-label="Previous scene">◀</button>
+            <span id="page"></span>
+            <button id="next" aria-label="Next scene">▶</button>
+            <a class="button" id="save" download>Save PNG</a>
+          </div>
+        </div>
+      </section>
+      <section id="note" class="window" aria-label="Notes">
+        <textarea aria-label="Draft note" spellcheck="false">
+Dear M,
+
+We missed the last train to the coast, but the sky put on a show.
+
+I saved you a window seat for tomorrow.
+
+Love,
+A.</textarea>
+        <div class="bar">
+          <span id="chars"></span><a class="button" id="export" download="letter.txt">Save TXT</a>
+        </div>
+      </section>
+      <section id="paint" class="window" aria-label="Wallpaper">
+        <div class="swatches"></div>
+      </section>
+      <section id="about" class="window" aria-label="About" hidden>
+        <h1>Postcard OS</h1>
+        <p>
+          Three skies over one little bay. Switch scenes with the arrows and save a postcard to
+          keep.
+        </p>
+        <p>
+          Drag a window by its title. Your letter lives in this tab until you reload. Use Save TXT
+          for a copy.
+        </p>
+        <button id="ok">OK</button>
+      </section>
+    </main>
+    <footer>
+      <button id="desk" aria-controls="menu" aria-expanded="false">Desk</button>
+      <nav id="tasks" aria-label="Taskbar"></nav>
+      <time aria-label="Local time"></time>
+      <nav id="menu" aria-label="Desk menu" hidden></nav>
+    </footer>
+  </body>
+</html>

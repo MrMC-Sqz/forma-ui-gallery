@@ -1,0 +1,10 @@
+# Keep the original upstream checkout separate from the packaged references.
+/awesome-design-md/
+.DS_Store
+._*
+node_modules/
+.env
+.env.*
+*.log
+playwright-report/
+test-results/

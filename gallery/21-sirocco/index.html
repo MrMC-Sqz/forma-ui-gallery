@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sirocco — A study of light</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <div class="logo">
+          <svg viewBox="0 0 40 34" aria-hidden="true">
+            <path d="M1 28Q12 27 26 6M6 31Q18 28 29 11M14 32Q23 29 32 17M23 32Q30 29 35 22" />
+            <circle cx="9" cy="10" r="6" fill="currentColor" stroke="none" /></svg
+          >Solara
+        </div>
+        <button id="info" aria-haspopup="dialog">Field notes <span>+</span></button>
+      </header>
+      <section aria-label="Desert at twilight">
+        <small>Landscape study &nbsp; / &nbsp; 01</small>
+        <h1>Sirocco</h1>
+        <p>From the last light on the dunes<br />to the first stars above the Sahara.</p>
+      </section>
+      <div class="deck">
+        <button id="play" aria-label="Play twilight">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z" /></svg>
+        </button>
+        <div class="clock"><output for="time">18:10</output><strong>Golden hour</strong></div>
+        <div class="track">
+          <input aria-label="Time of day" type="range" min="0" max="120" value="30" id="time" />
+          <div class="ticks"></div>
+          <div class="labels"><span>17:40</span><span>18:40</span><span>19:40</span></div>
+        </div>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <small>Solara &nbsp; / &nbsp; 01</small>
+      <h2 id="title">Field notes</h2>
+      <p>
+        The ridge catches the sun for a few minutes longer than the valley. Watch the last copper
+        edge fade as the sky turns indigo.
+      </p>
+      <p>
+        Drag the timeline or focus it and use the arrow keys to move one minute at a time. Play
+        compresses two hours into twelve seconds.
+      </p>
+      <p class="credit">An imagined landscape drawn in code. Times are illustrative.</p>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,395 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px/1.5 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  color: #2d271f;
+  background: #fbfaf6;
+  --line: #d7d4cc;
+}
+body {
+  margin: 0;
+}
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+button:hover {
+  opacity: 0.8;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #a84518;
+  outline-offset: 6px;
+}
+header {
+  height: 84px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  font-size: 14px;
+  border-bottom: 1px solid #e0ddd7;
+}
+header strong {
+  font-size: 34px;
+  letter-spacing: -0.06em;
+  font-weight: 550;
+}
+sup {
+  font-size: 13px;
+  vertical-align: 15px;
+  margin-left: 3px;
+}
+header > span {
+  color: #726e66;
+}
+#about {
+  margin-left: auto;
+}
+#bag {
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: 80px;
+}
+main {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  min-height: calc(100svh - 84px);
+}
+
+/* 色板与灯体共用一组从高光至暗部的颜色。 */
+[data-finish="clay"] {
+  --lit: #ff9568;
+  --medium: #c45331;
+  --shade: #a8391c;
+  --dark: #69220e;
+  --black: #45160d;
+}
+[data-finish="stone"] {
+  --lit: #fffefa;
+  --medium: #f1ebda;
+  --shade: #d8cdb5;
+  --dark: #b3a58e;
+  --black: #877b68;
+}
+[data-finish="olive"] {
+  --lit: #b6b390;
+  --medium: #858361;
+  --shade: #686949;
+  --dark: #414332;
+  --black: #222319;
+}
+
+/* 夜间预览只改变灯光层和背板，不更换材质。 */
+.studio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 15% 4%, #f8f4e9 0%, #e8dfd1 43%, #d3c6b5 96%);
+}
+.studio:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #635449, #2c211a);
+  opacity: 0;
+}
+.studio:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 160 160" width="160" height="160" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency=".93" numOctaves="3"/%3E%3C/filter%3E%3Cpath filter="url(%23n)" d="M0 0H160V160H0Z"/%3E%3C/svg%3E');
+}
+#lamp {
+  width: 100%;
+  max-height: calc(100svh - 84px);
+  min-height: 570px;
+  overflow: visible;
+}
+#number,
+#switch {
+  position: absolute;
+  bottom: 5.5%;
+  font-size: 13px;
+  letter-spacing: 0.015em;
+}
+#number {
+  left: 7%;
+  font-variant-numeric: tabular-nums;
+}
+#switch {
+  right: 7%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#switch svg {
+  width: 21px;
+}
+.light {
+  opacity: 0;
+}
+.studio:before,
+.light,
+.studio,
+stop {
+  transition:
+    opacity 0.45s,
+    color 0.45s,
+    stop-color 0.4s;
+}
+.studio.on {
+  color: #fff;
+}
+.on .light,
+.on:before {
+  opacity: 1;
+}
+
+/* 规格、选择器和操作区按购买顺序排列。 */
+.panel {
+  display: grid;
+  place-items: center;
+  padding: 56px 13%;
+}
+.product {
+  width: min(100%, 460px);
+}
+.meta {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #726a60;
+  text-transform: uppercase;
+  margin: 0 0 22px;
+}
+h1,
+h2 {
+  font:
+    400 clamp(54px, 6vw, 88px)/1.04 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.price {
+  font-size: 21px;
+  margin-top: 10px;
+}
+.desc {
+  margin: 25px 0 33px;
+  line-height: 1.62;
+  color: #605a53;
+  font-size: 16px;
+  max-width: 43ch;
+}
+.finish {
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+#label {
+  color: #726a60;
+}
+#label:before {
+  content: "—";
+  margin: 0 8px 0 2px;
+}
+.swatches {
+  display: flex;
+  gap: 20px;
+  padding-left: 5px;
+}
+.swatches button,
+.sample {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(130deg, var(--medium) 24%, var(--shade));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #20171415;
+}
+.swatches [aria-pressed="true"] {
+  outline: 1px solid;
+  outline-offset: 4px;
+}
+.swatches button:focus-visible {
+  outline: 2px dotted;
+  outline-offset: 5px;
+}
+#add,
+#back {
+  background: #28251f;
+  color: #fffdf6;
+  padding: 15px 22px;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  margin: 33px 0 28px;
+  font-size: 15px;
+  transition: opacity 0.25s;
+}
+#add span {
+  font-size: 21px;
+  line-height: 1;
+}
+details {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  list-style: none;
+  padding: 15px 0;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  float: right;
+  font-size: 20px;
+  line-height: 1;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  margin: 0 0 20px;
+  color: #605a53;
+}
+
+/* 购物袋和设计说明共用右侧抽屉。 */
+dialog {
+  color: inherit;
+  background: #fbfaf6;
+  border: 0;
+  width: min(460px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 45px 32px;
+}
+dialog::backdrop {
+  background: #231d1840;
+  backdrop-filter: blur(5px);
+}
+h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+}
+#close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  font-size: 25px;
+}
+.line {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.line small {
+  display: block;
+  color: #775a4d;
+}
+.qty {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.qty button {
+  width: 30px;
+  line-height: 30px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 980px) {
+  .panel {
+    padding: 42px 9%;
+  }
+  main {
+    grid-template-columns: 54% 46%;
+  }
+  header {
+    gap: 25px;
+  }
+  .studio #lamp {
+    min-height: 440px;
+  }
+}
+@media (max-width: 750px) {
+  header {
+    height: 68px;
+    padding: 0 5%;
+    gap: 20px;
+    font-size: 13px;
+  }
+  header > span {
+    display: none;
+  }
+  header strong {
+    font-size: 27px;
+  }
+  sup {
+    vertical-align: 11px;
+    font-size: 11px;
+  }
+  #bag {
+    padding: 7px 13px;
+  }
+  main {
+    display: block;
+  }
+  .studio #lamp {
+    width: 100%;
+    min-height: 0;
+    max-height: 510px;
+  }
+  #number,
+  #switch {
+    font-size: 12px;
+  }
+  .panel {
+    padding: 32px 6% 44px;
+  }
+  .product {
+    width: 100%;
+  }
+  .meta {
+    margin: 0 0 13px;
+    font-size: 10px;
+  }
+  .price {
+    margin-top: 7px;
+    font-size: 19px;
+  }
+  .desc {
+    margin: 17px 0 24px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

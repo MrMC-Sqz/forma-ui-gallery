@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aperture One · 随身相机</title>
+    <link href="style.css" rel="stylesheet" />
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="camera.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="产品">
+        <strong>Aperture One</strong>
+        <button id="spec" aria-haspopup="dialog">技术规格</button
+        ><button id="custom" class="buy" aria-haspopup="dialog">选配</button>
+      </nav>
+    </header>
+    <main>
+      <div id="intro">
+        <h1>Aperture One</h1>
+        <p>轻轻一按，留住光。</p>
+      </div>
+      <div
+        id="viewer"
+        tabindex="0"
+        role="slider"
+        aria-label="相机水平视角"
+        aria-valuemin="-180"
+        aria-valuemax="180"
+        aria-valuenow="0"
+      >
+        <div class="shadow"></div>
+        <canvas aria-hidden="true"></canvas><img id="fallback" hidden alt="相机外观预览" />
+      </div>
+      <section aria-label="查看相机">
+        <div class="options" role="group" aria-label="机身颜色"></div>
+        <p id="finish" aria-live="polite"></p>
+        <div id="switcher" role="group" aria-label="展示模式">
+          <button aria-pressed="true" data-mode="0">外观</button
+          ><button aria-pressed="false" data-mode="1">镜组</button
+          ><button aria-pressed="false" data-mode="2">背面</button>
+        </div>
+        <p id="hint" aria-live="polite"></p>
+      </section>
+    </main>
+    <dialog aria-labelledby="details">
+      <button id="close" aria-label="关闭">×</button>
+      <h2 id="details"></h2>
+      <div id="specs">
+        <dl>
+          <dt>有效像素</dt>
+          <dd>2400 万</dd>
+          <dt>镜头</dt>
+          <dd>定焦 28 mm · ƒ/2.0</dd>
+          <dt>显示屏</dt>
+          <dd>3 英寸</dd>
+          <dt>重量</dt>
+          <dd>约 225 克</dd>
+          <dt>尺寸</dt>
+          <dd>116 × 68 × 38 mm</dd>
+        </dl>
+        <small>概念设计，参数和镜组结构均为示意。</small>
+      </div>
+      <div id="config">
+        <p id="picked"></p>
+        <div class="options" role="group" aria-label="选择机身颜色"></div>
+        <h3>存储容量</h3>
+        <div class="storage">
+          <button data-space="128">128 GB <span>¥4,499</span></button
+          ><button data-space="256">256 GB <span>¥4,999</span></button>
+        </div>
+        <p id="total" aria-live="polite"></p>
+        <button class="buy" id="confirm">完成选配</button>
+        <small>本地选配演示，不会提交订单。</small>
+      </div>
+    </dialog>
+  </body>
+</html>

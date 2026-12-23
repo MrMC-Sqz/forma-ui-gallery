@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Further — Landscapes, Vol. 1</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <main>
+      <div class="scenes">
+        <img class="active" src="alps.webp" alt="Golden evening light on the Dolomites" />
+        <img src="coast.webp" alt="Dark volcanic shore at Vík, Iceland" aria-hidden="true" />
+        <img src="dunes.webp" alt="Windswept dunes in Colorado" aria-hidden="true" />
+      </div>
+      <header>
+        <strong
+          ><svg viewBox="0 0 38 24" aria-hidden="true">
+            <path d="M1 22 14 2 27 22H1L16 10M12 22 25 2 37 22H12" />
+          </svg>
+          Further</strong
+        >
+        <span>FIELD JOURNAL &nbsp; / &nbsp; VOL. 01</span>
+        <button id="index">
+          Index <svg viewBox="0 0 20 12"><path d="M0 2H20M0 10H20" /></svg>
+        </button>
+      </header>
+      <article aria-live="polite" aria-atomic="true">
+        <small id="region"></small>
+        <h1></h1>
+        <button id="read">Read field note <span>↗</span></button>
+      </article>
+      <footer>
+        <div class="count"><b>01</b><i></i>03</div>
+        <nav aria-label="Choose a landscape">
+          <button aria-label="Dolomites"><img alt="" src="alps.webp" /></button>
+          <button aria-label="Vík"><img alt="" src="coast.webp" /></button>
+          <button aria-label="Great Dunes"><img alt="" src="dunes.webp" /></button>
+        </nav>
+        <div class="arrows">
+          <button aria-label="Previous" id="prev">
+            <svg viewBox="0 0 24 20"><path d="M22 10H2L11 1M2 10L11 19" /></svg>
+          </button>
+          <button aria-label="Next" id="next">
+            <svg viewBox="0 0 24 20"><path d="M2 10H22L13 1M22 10L13 19" /></svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <small>FURTHER &nbsp; / &nbsp; 01</small>
+      <h2 id="heading"></h2>
+      <section></section>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

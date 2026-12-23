@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>潮汐周刊 · 第 27 期</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <aside><b>THE TIDE REVIEW</b><br />每周日，于江畔付印</aside>
+      <h1>
+        潮汐周刊<em>文<br />艺</em>
+      </h1>
+      <aside>丙午年 · 五月廿一<br /><b>SUNDAY, JULY 5, 2026</b></aside>
+    </header>
+    <nav aria-label="本期目录">
+      <span>第二十七期</span>
+      <div id="contents"></div>
+      <button id="saved">剪报夹 <span>0</span></button>
+    </nav>
+    <main>
+      <article class="lead">
+        <div class="rubric"><b>本期特写</b>　从画框里看世界 <i>ARTS / 01</i></div>
+        <button class="story" data-id="0">
+          <img src="wave.webp" alt="葛饰北斋的版画中，浪花向下扑向三艘小船，远处可见富士山。" />
+          <h2>当巨浪低头，富士山浮了起来</h2>
+          <p>在这幅画前停留一分钟，看看画面里最安静的那个角落。</p>
+        </button>
+      </article>
+      <section aria-label="本期文章">
+        <div class="rubric"><b>纸上漫游</b><i>IN THIS ISSUE</i></div>
+        <div id="list"></div>
+      </section>
+    </main>
+    <footer>潮汐周刊　/　文化、城市与日常　　·　　图版来源　大都会艺术博物馆</footer>
+    <dialog aria-labelledby="title">
+      <form method="dialog"><button aria-label="关闭">×</button></form>
+      <small></small>
+      <h2 id="title"></h2>
+      <div id="reader"></div>
+      <div id="tools">
+        <button id="clip"></button><button id="resize" aria-pressed="false">放大文字</button>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

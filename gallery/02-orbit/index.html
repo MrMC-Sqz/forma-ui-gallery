@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbit · Release cycle</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="12" fill="#b5afff" />
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="17.3"
+            ry="4.7"
+            transform="rotate(-38 16 16)"
+            fill="none"
+            stroke="#15151c"
+            stroke-width="4"
+          />
+          <ellipse
+            cx="16"
+            cy="16"
+            rx="17.3"
+            ry="4.7"
+            transform="rotate(-38 16 16)"
+            fill="none"
+            stroke="#b5afff"
+            stroke-width="1.6"
+          />
+        </svg>
+        Orbit
+      </div>
+      <h2>Workspace</h2>
+      <nav id="views"></nav>
+      <h2>Labels</h2>
+      <nav id="labels"></nav>
+      <h2>Members</h2>
+      <nav id="members"></nav>
+      <div class="foot"><i data-icon="local"></i> Local session</div>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" aria-label="Toggle filters" aria-expanded="false" aria-controls="sidebar">
+          <i data-icon="menu"></i>
+        </button>
+        <div class="crumb"><i data-icon="cube"></i> Platform <span>/</span> <b>Cycles</b></div>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            id="query"
+            type="search"
+            placeholder="Search issues"
+            aria-label="Search issues"
+          /><kbd>/</kbd></label
+        >
+        <button class="action" id="create"><i data-icon="add"></i>New issue</button>
+      </header>
+      <div class="hero">
+        <svg id="wave" viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tint">
+              <stop stop-color="#635eff" stop-opacity="0" />
+              <stop offset=".4" stop-color="#8177ff" />
+              <stop offset=".74" stop-color="#c09bff" />
+              <stop offset="1" stop-color="#7264ff" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="cycle"><i data-icon="cycle"></i> CYCLE 24</div>
+        <h1>Developer experience</h1>
+        <div class="stats">
+          Jun 02 – Jun 16 <span>·</span><progress aria-label="Cycle progress"></progress
+          ><span id="progress"></span>
+        </div>
+      </div>
+      <div class="tools">
+        <h3 id="heading"></h3>
+        <span id="total" aria-live="polite"></span>
+        <button id="reset" hidden>Clear</button>
+        <div class="switch">
+          <button data-mode="board" aria-pressed="true"><i data-icon="board"></i>Board</button>
+          <button data-mode="list" aria-pressed="false"><i data-icon="list"></i>List</button>
+        </div>
+      </div>
+      <div id="board"></div>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <form>
+        <strong id="dialog-title"></strong>
+        <label>Title<input id="title" autofocus maxlength="100" required pattern=".*\S.*" /></label>
+        <label>Status<select id="status"></select></label>
+        <label>Assignee<select id="assignee"></select></label>
+        <label>Label<select id="tag"></select></label>
+        <label>Priority<select id="priority"></select></label>
+        <footer>
+          <small>Resets on reload</small><button type="button" id="cancel">Cancel</button
+          ><button class="action">Save issue</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>

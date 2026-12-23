@@ -1,0 +1,441 @@
+@font-face {
+  font-family: VT;
+  src: url(VT323.ttf);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --wall: #177f80;
+  --face: #d5d5ce;
+  --edge:
+    inset 2px 2px white, inset -2px -2px #15151a, inset 4px 4px #e2e2dc, inset -4px -4px #7c7b83;
+  --well:
+    inset 2px 2px #74747b, inset -2px -2px white, inset 4px 4px #171722, inset -4px -4px #e2e2dc;
+}
+body {
+  margin: 0;
+  background-color: var(--wall);
+  background-image: radial-gradient(#05182d24 1px, transparent 1px);
+  background-size: 5px 5px;
+  color: #161522;
+  font:
+    22px/1 VT,
+    "Courier New",
+    monospace;
+}
+main {
+  position: relative;
+  min-height: 520px;
+  height: calc(100svh - 50px);
+}
+button,
+.button,
+#menu {
+  color: inherit;
+  text-decoration: none;
+  background: var(--face);
+  border: none;
+  box-shadow: var(--edge);
+  padding: 7px 16px;
+  cursor: pointer;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 35px;
+}
+[hidden] {
+  display: none !important;
+}
+button:focus-visible,
+.button:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: -6px;
+}
+button:active,
+.button:active,
+#tasks [aria-pressed="true"],
+#desk[aria-expanded="true"] {
+  box-shadow: var(--well);
+  background: #e8e8e1;
+}
+canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+#shortcuts {
+  position: absolute;
+  top: 3.5%;
+  left: 1.5%;
+  display: grid;
+  gap: 21px;
+}
+#shortcuts button {
+  color: white;
+  text-shadow: 2px 2px 0 #0c1837;
+  font-size: 21px;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: none;
+  padding: 7px;
+  width: 104px;
+  background: transparent;
+}
+#shortcuts button:hover,
+#shortcuts button:focus-visible {
+  background: #18328491;
+}
+#shortcuts canvas {
+  width: 53px;
+}
+.window {
+  position: absolute;
+  box-shadow:
+    var(--edge),
+    5px 6px 0 #001f2c50;
+  padding: 7px;
+  background: var(--face);
+  min-width: 0;
+}
+header {
+  padding: 4px 5px 4px 7px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  background: linear-gradient(95deg, #585b72, #9da3bc);
+  color: white;
+  touch-action: none;
+  cursor: move;
+  user-select: none;
+}
+.active header {
+  background: linear-gradient(95deg, #101b80, #235dc0);
+}
+header canvas {
+  width: 23px;
+  margin-right: 3px;
+}
+header span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+header button {
+  min-height: 26px;
+  height: 26px;
+  width: 28px;
+  padding: 0;
+  color: black;
+  font: 700 20px/1 Arial;
+}
+#view {
+  top: 12%;
+  left: max(13%, 124px);
+  width: min(57%, 890px);
+}
+.viewer {
+  padding: 0 5px;
+}
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 0;
+  font-size: 20px;
+}
+.location strong {
+  font-weight: 400;
+}
+.viewer canvas {
+  width: 100%;
+  outline: 2px solid #161524;
+  border: 2px solid var(--face);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  padding: 12px 0 4px;
+  gap: 10px;
+  font-size: 20px;
+}
+.bar button {
+  font: 14px/1 Arial;
+}
+.bar a {
+  margin-left: auto;
+}
+#note {
+  left: 66%;
+  top: 39%;
+  width: 29%;
+  max-width: 460px;
+}
+textarea {
+  box-shadow: var(--well);
+  border: none;
+  margin: 7px 0 0;
+  resize: none;
+  display: block;
+  width: 100%;
+  height: clamp(220px, 34vh, 370px);
+  background: #fff8d5;
+  color: #171723;
+  font:
+    clamp(21px, 1.7vw, 26px)/1.03 VT,
+    monospace;
+  padding: 18px;
+}
+#note .bar {
+  padding: 6px 3px 0;
+  font-size: 19px;
+}
+#paint {
+  left: 73%;
+  top: 12%;
+  width: min(23%, 340px);
+}
+.swatches {
+  display: flex;
+  gap: 7px;
+  padding: 15px 10px;
+}
+.swatches button {
+  background: var(--swatch);
+  box-shadow: var(--well);
+  padding: 0;
+  flex: 1;
+  aspect-ratio: 1;
+  min-height: 0;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 2px dashed;
+  outline-offset: 1px;
+}
+#about {
+  top: 22%;
+  left: calc(50% - 175px);
+  width: 350px;
+  text-align: center;
+  padding-bottom: 18px;
+}
+h1 {
+  font-size: 40px;
+  font-weight: 400;
+  margin: 18px 0 10px;
+}
+#about p {
+  margin: 0 18px 18px;
+  text-align: left;
+}
+#ok {
+  min-width: 88px;
+}
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--face);
+  box-shadow: inset 0 2px white;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 5px 7px;
+  gap: 10px;
+  z-index: 999;
+}
+footer button,
+#menu {
+  gap: 7px;
+}
+footer canvas {
+  width: 22px;
+}
+#desk {
+  font-size: 24px;
+  padding-inline: 10px;
+}
+#tasks {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+#tasks button {
+  min-width: 0;
+  justify-content: flex-start;
+  width: min(175px, 20vw);
+}
+#tasks span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+time {
+  margin-left: auto;
+  padding: 8px 14px;
+  box-shadow:
+    inset 2px 2px #898991,
+    inset -2px -2px white;
+  font-size: 20px;
+  white-space: nowrap;
+}
+#menu {
+  display: grid;
+  position: absolute;
+  bottom: 46px;
+  left: 6px;
+  padding: 6px;
+  gap: 0;
+  min-width: 200px;
+}
+#menu button {
+  box-shadow: none;
+  justify-content: flex-start;
+  padding: 10px;
+}
+#menu button:hover,
+#menu button:focus {
+  background: #121891;
+  color: white;
+}
+@media (min-width: 851px) and (max-height: 710px) {
+  #view {
+    top: 4%;
+    width: min(56%, 74vh);
+  }
+  #paint {
+    top: 4%;
+  }
+  #note {
+    top: 30%;
+  }
+}
+@media (max-width: 850px) {
+  html {
+    scroll-padding-bottom: 60px;
+  }
+  main {
+    height: auto;
+    padding: 12px 10px 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  #shortcuts {
+    display: flex;
+    position: relative;
+    top: auto;
+    left: auto;
+    gap: 0;
+    justify-content: space-around;
+    width: 100%;
+  }
+  #shortcuts button {
+    font-size: 17px;
+    padding: 5px 0;
+    width: 23%;
+  }
+  #shortcuts canvas {
+    width: 40px;
+  }
+  .window,
+  .window#note,
+  .window#view,
+  .window#paint,
+  .window#about {
+    width: 100%;
+    max-width: 640px;
+    position: static;
+  }
+  header {
+    touch-action: auto;
+    cursor: default;
+  }
+  header button {
+    min-width: 32px;
+    height: 32px;
+  }
+  #about {
+    order: -1;
+  }
+  textarea {
+    font-size: 22px;
+    height: 245px;
+  }
+  .bar {
+    gap: 6px;
+  }
+  .bar button,
+  .bar a {
+    padding: 7px 12px;
+  }
+  .location {
+    font-size: 17px;
+  }
+  #tasks span {
+    display: none;
+  }
+  #tasks button {
+    padding: 8px;
+    justify-content: center;
+    max-width: 48px;
+  }
+  footer {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+  footer canvas {
+    width: 19px;
+  }
+  #desk {
+    font-size: 21px;
+    padding-inline: 9px;
+  }
+  time {
+    font-size: 17px;
+    padding: 8px 9px;
+  }
+  #paint .swatches button {
+    max-width: 54px;
+  }
+}
+@media (max-width: 380px) {
+  #desk canvas {
+    display: none;
+  }
+  .bar,
+  .location {
+    font-size: 16px;
+  }
+  .bar button {
+    padding: 7px 9px;
+  }
+}
+@media (min-width: 851px) {
+  .viewer .bar a {
+    margin-right: 12%;
+  }
+  #view {
+    width: min(57%, 890px, calc((88svh - 195px) * 1.62));
+  }
+  #note {
+    top: min(39%, calc(100svh - clamp(220px, 34vh, 370px) - 185px));
+  }
+}
+@media (min-width: 851px) and (max-height: 645px) {
+  #view {
+    top: 4%;
+    width: clamp(385px, 65vh, 56%);
+  }
+  #paint {
+    top: 4%;
+  }
+  #note {
+    top: 155px;
+  }
+}

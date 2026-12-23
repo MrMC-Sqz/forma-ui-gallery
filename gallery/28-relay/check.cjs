@@ -1,0 +1,31 @@
+module.exports = async (page, assert) => {
+  const state = (name) => page.waitForSelector('body[data-state="' + name + '"]');
+  await page.fill('#project', '  ');
+  await page.locator('#project').press('Enter');
+  assert.ok(await page.isVisible('#validation'));
+  await page.fill('#project', 'release-qa');
+  await page.selectOption('#branch', 'develop');
+  await page.locator('[name=env]').last().check();
+  await page.click('#fault');
+  await page.click('#deploy');
+  await state('running');
+  assert.equal(await page.getAttribute('#deploy', 'aria-disabled'), 'true');
+  await page.evaluate(() => {
+    document.querySelector('#deploy').click();
+    document.querySelector('#publish').requestSubmit();
+  });
+  await state('failed');
+  assert.equal(await page.inputValue('#project'), 'release-qa');
+  assert.equal(await page.inputValue('#branch'), 'develop');
+  assert.equal(await page.getAttribute('#fault', 'aria-checked'), 'false');
+  await page.locator('#deploy').press('Enter');
+  await state('success');
+  await page.click('#deploy');
+  assert.ok(await page.isVisible('#details'));
+  assert.equal(await page.textContent('#projectOut'), 'release-qa');
+  assert.equal(await page.textContent('#job'), 'RLY-0002');
+  assert.equal(await page.textContent('#envOut'), '测试环境');
+  await page.keyboard.press('Escape');
+  await page.fill('#project', 'release-b');
+  await state('idle');
+};

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Presslab · 按钮实验室</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame head">
+        <h1>
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <g fill="currentColor">
+              <rect x="2" y="9" width="36" height="26" rx="10" fill="#ae300a" />
+              <rect x="2" y="2" width="36" height="26" rx="10" />
+              <path
+                d="M20 7v15m-6-6 6 6 6-6"
+                stroke="#fff"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3.5"
+              />
+            </g></svg
+          >Presslab<span>按钮实验室</span>
+        </h1>
+        <button id="reset" title="恢复默认" aria-label="恢复默认">
+          <i data-icon="reset"></i><span>恢复默认</span>
+        </button>
+        <button id="get"><i data-icon="code"></i>获取代码</button>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="catalog-head row">
+        <h2>样式库 <small>08</small></h2>
+        <div class="arrows">
+          <button aria-label="上一款" id="prev"><i data-icon="left"></i></button
+          ><button aria-label="下一款" id="next"><i data-icon="right"></i></button>
+        </div>
+      </div>
+      <div id="styles" role="group" aria-label="选择按钮样式"></div>
+      <div class="preview-head row">
+        <h2>实时预览</h2>
+        <div id="zoom" role="group" aria-label="预览倍率">
+          <button>1×</button><button aria-pressed="true">1.5×</button><button>2×</button>
+        </div>
+      </div>
+      <section class="workspace" aria-label="试按按钮">
+        <div id="stage">
+          <div class="cross" aria-hidden="true"></div>
+          <div class="cross" aria-hidden="true"></div>
+          <span id="tag"></span>
+          <div id="mounted"></div>
+          <span id="dimensions"></span>
+          <span id="result" role="status"></span>
+        </div>
+        <div id="modes" role="group" aria-label="查看按钮状态"></div>
+      </section>
+      <section class="params" aria-label="编辑按钮">
+        <div class="choice">
+          <label for="label">按钮文字</label
+          ><input id="label" maxlength="8" autocomplete="off" placeholder="输入按钮文字" />
+        </div>
+        <div class="choice">
+          <span id="iconTitle">图标位置</span>
+          <div id="position" role="group" aria-labelledby="iconTitle">
+            <button data-side="left" title="图标靠左" aria-label="图标靠左">
+              <i data-icon="iconLeft"></i></button
+            ><button data-side="none" title="不显示图标" aria-label="不显示图标">
+              <i data-icon="none"></i></button
+            ><button data-side="right" title="图标靠右" aria-label="图标靠右">
+              <i data-icon="iconRight"></i>
+            </button>
+          </div>
+        </div>
+        <div class="choice">
+          <label for="height">高度 <output for="height"></output></label
+          ><input type="range" min="44" max="64" step="2" id="height" />
+        </div>
+        <div class="choice">
+          <label for="radius">圆角 <output for="radius"></output></label
+          ><input type="range" min="0" max="32" step="1" id="radius" />
+        </div>
+      </section>
+      <aside>
+        <i data-icon="note"></i>
+        <div><strong id="name"></strong><span id="tip"></span></div>
+      </aside>
+    </main>
+    <dialog id="code" aria-labelledby="codeTitle">
+      <div class="row">
+        <h2 id="codeTitle">获取代码</h2>
+        <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <p>复制当前样式，或下载带模拟反馈的独立网页。项目里的操作与结果需要接入实际业务。</p>
+      <div class="row">
+        <div id="formats" role="group" aria-label="代码类型">
+          <button>HTML + CSS</button><button>CSS</button><button>HTML</button>
+        </div>
+        <button id="download"><i data-icon="download"></i>下载网页</button>
+      </div>
+      <textarea readonly aria-label="组件源码" spellcheck="false"></textarea>
+      <div class="row">
+        <span id="feedback" role="status"></span
+        ><button id="copy"><i data-icon="copy"></i>复制代码</button>
+      </div>
+    </dialog>
+  </body>
+</html>

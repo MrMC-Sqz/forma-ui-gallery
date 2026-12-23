@@ -1,0 +1,20 @@
+module.exports = async (page, assert) => {
+  await page.click("#next");
+  assert.match(await page.textContent("#file"), /Noon/);
+  assert.match(await page.getAttribute("#save", "href"), /^data:image\/png/);
+  await page.click("#shortcuts [aria-label=Letter]");
+  await page.fill("textarea", "test memo");
+  assert.match(await page.getAttribute("#export", "href"), /test%20memo/);
+  await page.click('[aria-label="Minimize Letter"]');
+  assert(!(await page.isVisible("#note")));
+  await page.click("#task-note");
+  assert.equal(await page.inputValue("textarea"), "test memo");
+  await page.click('[aria-label="Close Letter"]');
+  assert(!(await page.isVisible("#task-note")));
+  await page.click("#desk");
+  await page.click("#menu [aria-label=About]");
+  assert(await page.isVisible("#about"));
+  await page.click("#ok");
+  await page.click("[aria-label=Violet]");
+  assert.equal(await page.getAttribute("[aria-label=Violet]", "aria-pressed"), "true");
+};

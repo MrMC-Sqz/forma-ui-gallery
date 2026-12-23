@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pulse / NPU telemetry</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame">
+        <svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true">
+          <path
+            d="M3 24L11 8m0 16L23 0m-4 24L29 4m-4 28 9-18"
+            stroke="currentColor"
+            stroke-width="4"
+          />
+        </svg>
+        <strong>PULSE</strong>
+        <span class="caption">COMPUTE TELEMETRY</span>
+        <span id="feed">SIMULATED</span>
+        <time></time>
+        <button id="pause" aria-label="Pause simulation" title="Pause simulation">Ⅱ</button>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="bar">
+        <h1>NPU cluster</h1>
+        <span>RACK 04 / 08 DEVICES</span>
+        <nav aria-label="Time range">
+          <button data-range="5">5m</button><button data-range="15" aria-pressed="true">15m</button
+          ><button data-range="60">1h</button>
+        </nav>
+      </section>
+      <div id="overview"></div>
+      <div class="panels">
+        <section id="history">
+          <div class="row">
+            <h2>Cluster activity</h2>
+            <span class="key">Compute</span><span class="key hbm">HBM</span>
+          </div>
+          <div
+            id="plot"
+            role="slider"
+            aria-label="History sample"
+            aria-valuemin="0"
+            aria-valuemax="120"
+            tabindex="0"
+          >
+            <div class="ticks">
+              <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+            </div>
+            <div id="trace"></div>
+            <div id="cursor" hidden></div>
+            <output hidden></output>
+            <div id="axis"></div>
+          </div>
+        </section>
+        <section id="power">
+          <div class="row">
+            <h2>Power budget</h2>
+            <span class="bolt">ϟ</span>
+          </div>
+          <div class="dial">
+            <svg viewBox="0 0 260 218" aria-hidden="true">
+              <path
+                id="arc"
+                d="M48 199a116 116 0 1 1 164 0"
+                pathLength="60"
+                stroke-dasharray=".73 .27"
+                fill="none"
+                stroke="#26302e"
+                stroke-width="21"
+              />
+              <path
+                id="readout"
+                d="M48 199a116 116 0 1 1 164 0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="21"
+              />
+            </svg>
+            <div class="number"><b id="watts"></b><small>kW / 4.0 kW</small></div>
+          </div>
+          <div id="remaining"></div>
+        </section>
+      </div>
+      <section id="devices">
+        <div class="row">
+          <h2>Device load</h2>
+          <span class="sub">COMPUTE UTILIZATION</span>
+        </div>
+        <div id="loads"></div>
+      </section>
+    </main>
+  </body>
+</html>

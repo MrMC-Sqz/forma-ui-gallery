@@ -1,0 +1,562 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #f3e7cf;
+  --ink: #30261f;
+  --orange: #c64423;
+  --rule: #bdae95;
+  --type: "SFMono-Regular", Consolas, "Courier New", monospace;
+  font:
+    16px Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+body {
+  width: min(89%, 1290px);
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+body:after,
+.sleeve:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('data:image/svg+xml,%3Csvg width="200" height="200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="g"%3E%3CfeTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Cpath filter="url(%23g)" opacity=".95" d="M0 0H200V200H0Z"/%3E%3C/svg%3E');
+  mix-blend-mode: multiply;
+}
+body:after {
+  position: fixed;
+  opacity: 0.15;
+}
+header,
+footer,
+.brand,
+.loudness,
+.eyebrow,
+.clock,
+.controls,
+.tracks button {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  gap: 25px;
+}
+header {
+  height: 102px;
+  border-bottom: 1.5px solid;
+}
+.brand {
+  font:
+    italic bold 34px/1 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  gap: 10px;
+}
+.brand svg {
+  color: var(--orange);
+  width: 49px;
+}
+.edition,
+.eyebrow,
+.clock,
+footer,
+.tracks small {
+  font: 12px var(--type);
+  letter-spacing: 0.045em;
+}
+.edition {
+  margin-left: 14px;
+}
+button {
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+button:hover {
+  color: var(--orange);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 5px;
+}
+button svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+.loudness {
+  margin-left: auto;
+  gap: 14px;
+}
+#mute svg {
+  width: 21px;
+}
+#mute .cross,
+#mute[aria-pressed="true"] .wave {
+  display: none;
+}
+#mute[aria-pressed="true"] .cross {
+  display: block;
+}
+
+/* 两个滑杆共用 --value，进度不依赖原生控件配色。 */
+input[type="range"] {
+  --value: 0%;
+  --fill: var(--orange);
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: linear-gradient(90deg, var(--fill) var(--value), var(--rule) var(--value)) left
+    center/100% 3px no-repeat;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--fill);
+  border-radius: 50%;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--fill);
+  border: 0;
+  border-radius: 50%;
+}
+#volume {
+  --fill: var(--ink);
+  width: 99px;
+  background-size: 100% 2px;
+}
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 57% 36%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 65px 0;
+}
+
+/* 唱片与封套共用正方形尺寸，中心标贴被封套部分遮盖。 */
+.art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.52;
+  isolation: isolate;
+}
+.vinyl,
+.sleeve {
+  height: 100%;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 0;
+}
+.vinyl {
+  right: 0;
+  isolation: isolate;
+  border-radius: 50%;
+  border: 0.32vw solid #17120f;
+  box-shadow:
+    2px 11px 13px #462f1e45,
+    inset 0 0 0 2px #776965;
+  background: conic-gradient(
+    from 30deg,
+    #0c0b0b,
+    #3a332f 10%,
+    #100f0e 21%,
+    #151211 25%,
+    #615b57 35%,
+    #121111 42%,
+    #0c0b0b 50%,
+    #3a332f 62%,
+    #100f0e 75%,
+    #635b51 85%,
+    #171411 95%,
+    #0c0b0b
+  );
+  display: grid;
+  place-items: center;
+}
+.vinyl:before,
+.grooves {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+}
+.vinyl:before {
+  content: "";
+  box-shadow: inset 0 0 0 1px #000;
+}
+.grooves {
+  background:
+    repeating-radial-gradient(circle, #09090a80 0 1px, #ffffff12 1.2px 1.6px, transparent 2px 3px),
+    radial-gradient(
+      circle,
+      #120e0b 27%,
+      transparent 27.5% 36%,
+      #0008 36% 36.5%,
+      transparent 37% 49%,
+      #0009 49% 49.5%,
+      transparent 50% 60%,
+      #0008 60% 60.4%,
+      transparent 61%
+    );
+}
+.label {
+  width: 35%;
+  aspect-ratio: 1;
+  background: #da5b34;
+  z-index: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 clamp(8px, 0.74vw, 13px) var(--type);
+  letter-spacing: 0.04em;
+  box-shadow:
+    0 0 0 3px #040404,
+    0 0 0 5px #333;
+  animation: spin 4s linear infinite paused;
+}
+.label:after {
+  content: "";
+  position: absolute;
+  width: 8%;
+  aspect-ratio: 1;
+  background: var(--paper);
+  border: 3px solid #241d17;
+  border-radius: 50%;
+}
+.label b {
+  font: italic bold clamp(20px, 4.4vw, 70px) Georgia;
+  letter-spacing: -0.13em;
+}
+.playing .label {
+  animation-play-state: running;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.sleeve {
+  left: 0;
+  box-shadow:
+    2px 12px 24px #482d1740,
+    10px 0 18px #15131338;
+  transform: rotate(-3deg);
+  background: #e95429;
+  overflow: hidden;
+}
+.sleeve:after {
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  box-shadow:
+    inset 1px 1px 2px #fff9,
+    inset -1px -1px 2px #0009;
+}
+.sleeve svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 窄纸腰封与封套一起旋转，文字保持竖排。 */
+.obi {
+  position: absolute;
+  inset: 0 auto 0 3.4%;
+  width: 14.8%;
+  background: #eedbb1;
+  box-shadow: 2px 1px 4px #32140740;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5% 0 4%;
+  color: #1b2927;
+}
+.obi b,
+.obi span,
+.obi small {
+  writing-mode: vertical-rl;
+  font:
+    700 clamp(20px, 3vw, 49px)/1 Georgia,
+    "Hiragino Mincho ProN",
+    serif;
+  letter-spacing: 0.08em;
+}
+.obi span {
+  font: 600 clamp(12px, 1.4vw, 25px)/1 serif;
+  letter-spacing: 0.18em;
+}
+.obi small {
+  font-size: clamp(11px, 1.2vw, 20px);
+  background: #ad4026;
+  padding: 0.65em 0.2em;
+  color: #f9e7b6;
+}
+.obi i {
+  font: 600 clamp(10px, 1vw, 14px) Georgia;
+}
+
+/* 播放状态、进度、切歌与曲目队列。 */
+.eyebrow,
+.clock {
+  justify-content: space-between;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+#status:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-right: 10px;
+}
+h1 {
+  font:
+    400 clamp(42px, 5.1vw, 84px)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.046em;
+  margin: 22px 0 12px;
+}
+.artist {
+  margin: 0 0 29px;
+  color: #715943;
+  font:
+    italic clamp(16px, 1.6vw, 23px)/1.4 Georgia,
+    serif;
+}
+.clock {
+  font-size: 12px;
+}
+.controls {
+  gap: 28px;
+  margin: 20px 0 32px;
+}
+.controls button {
+  width: 36px;
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+#play {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+}
+#play:hover {
+  transform: scale(1.05);
+}
+#play svg {
+  width: 29px;
+}
+#repeat {
+  margin-left: auto;
+}
+#repeat svg {
+  width: 20px;
+}
+#repeat[aria-pressed="true"],
+.tracks [aria-current="true"] {
+  color: var(--orange);
+}
+.tracks {
+  border-bottom: 1px solid var(--rule);
+}
+.tracks button {
+  border-top: 1px solid var(--rule);
+  width: 100%;
+  padding: 16px 0;
+  font:
+    500 16px Arial,
+    sans-serif;
+  gap: 14px;
+}
+.tracks span {
+  margin-left: auto;
+  font: 12px var(--type);
+}
+.tracks small {
+  display: inline-block;
+  min-width: 26px;
+  text-align: left;
+}
+.tracks [aria-current="true"] {
+  font-weight: 650;
+}
+.tracks [aria-current="true"] small {
+  font-size: 0;
+}
+.tracks [aria-current="true"] small:before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 15px;
+  background: currentColor;
+  clip-path: polygon(
+    0 40%,
+    15% 40%,
+    15% 100%,
+    0 100%,
+    0 40%,
+    28% 40%,
+    28% 8%,
+    43% 8%,
+    43% 100%,
+    28% 100%,
+    28% 40%,
+    56% 40%,
+    56% 27%,
+    71% 27%,
+    71% 100%,
+    56% 100%,
+    56% 40%,
+    84% 40%,
+    84% 0,
+    99% 0,
+    99% 100%,
+    84% 100%,
+    84% 40%
+  );
+}
+footer {
+  height: 78px;
+  border-top: 1.5px solid;
+  justify-content: space-between;
+}
+footer i {
+  width: 90px;
+  height: 13px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px 3px,
+    var(--ink) 3px 6px,
+    transparent 6px 8px,
+    var(--ink) 8px 10px,
+    transparent 10px 13px
+  );
+}
+@media (max-width: 920px) {
+  main {
+    grid-template-columns: 54% 41%;
+  }
+  .controls {
+    gap: 14px;
+  }
+  .edition {
+    display: none;
+  }
+  .obi b {
+    font-size: 2.65vw;
+  }
+  .obi span {
+    font-size: 1.4vw;
+  }
+  .obi small {
+    font-size: 1.12vw;
+  }
+  #play {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (max-width: 730px) {
+  header {
+    height: 75px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 26px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 37px;
+  }
+  .loudness {
+    gap: 9px;
+  }
+  #volume {
+    width: 66px;
+  }
+  main {
+    display: block;
+    padding: 42px 0 32px;
+  }
+  .art,
+  .deck {
+    max-width: 480px;
+    margin: auto;
+  }
+  .obi b {
+    font-size: min(5.5vw, 30px);
+  }
+  .obi span {
+    font-size: min(2.6vw, 15px);
+  }
+  .obi small {
+    font-size: min(2.2vw, 12px);
+  }
+  .deck {
+    margin-top: 46px;
+  }
+  h1 {
+    font-size: clamp(42px, 11.8vw, 58px);
+    margin: 14px 0 6px;
+  }
+  .artist {
+    margin-bottom: 15px;
+  }
+  .controls {
+    margin: 14px 0 22px;
+    gap: 20px;
+  }
+  .tracks button {
+    padding: 13px 0;
+  }
+  footer {
+    font-size: 10px;
+    height: 64px;
+    gap: 8px;
+  }
+  footer i {
+    width: 55px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

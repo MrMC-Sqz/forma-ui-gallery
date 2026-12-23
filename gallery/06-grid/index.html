@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formraum · Exhibition programme</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="grid">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M0 0h36L0 36ZM36 10v13L23 36H10Zm0 16V36H26Z" /></svg
+        >Formraum
+      </div>
+      <div class="city">Museum of Design<br />Zürich, CH</div>
+      <nav><button id="programme">Exhibitions</button><button id="visit">Visit ↗</button></nav>
+    </header>
+    <main class="grid">
+      <article>
+        <div class="kicker"><i></i> Exhibitions <span id="index"></span></div>
+        <h1 id="title" aria-live="polite"></h1>
+        <div id="date"></div>
+        <p id="description"></p>
+        <button id="more">Exhibition details <span>↗</span></button>
+      </article>
+      <figure>
+        <svg
+          id="poster"
+          viewBox="0 0 600 600"
+          role="img"
+          aria-label="Geometric exhibition poster"
+        ></svg>
+      </figure>
+    </main>
+    <footer class="grid">
+      <div class="controls">
+        <button aria-label="Previous exhibition" id="prev">
+          <svg viewBox="0 0 56 32"><path d="M55 16H4m15-14L4 16l15 14" /></svg>
+        </button>
+        <button aria-label="Next exhibition" id="next">
+          <svg viewBox="0 0 56 32"><path d="M1 16h51M37 2l15 14-15 14" /></svg>
+        </button>
+      </div>
+      <div class="caption">Poster series<br />Spring / Summer 2027</div>
+      <div id="swatches" aria-label="Choose an exhibition"></div>
+    </footer>
+    <dialog aria-labelledby="modal-title">
+      <button id="close" aria-label="Close">×</button>
+      <h2 id="modal-title"></h2>
+      <div id="info"></div>
+    </dialog>
+  </body>
+</html>

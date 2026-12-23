@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folio · 设计手记</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body data-page="detail">
+    <aside>
+      <header>
+        <span class="logo"></span>Folio<button
+          id="return"
+          title="返回手记列表"
+          data-icon="close"
+        ></button>
+      </header>
+      <nav id="folders" aria-label="笔记分类"></nav>
+      <small>本地演示 · 刷新后重置</small>
+    </aside>
+    <section class="inbox">
+      <header>
+        <button id="menu" title="分类" data-icon="menu"></button>
+        <h2>全部手记</h2>
+        <button id="new" title="新建手记" data-icon="new"></button>
+      </header>
+      <label class="search"
+        ><i data-icon="search"></i
+        ><input id="query" type="search" placeholder="搜索手记" aria-label="搜索手记"
+      /></label>
+      <div id="list"></div>
+      <small id="count"></small>
+    </section>
+    <main>
+      <header>
+        <button id="back" title="返回列表" data-icon="back">手记</button>
+        <button id="focus" title="切换专注模式" data-icon="focus" aria-pressed="false"></button>
+        <span id="folder"></span>
+        <button id="star" title="收藏" data-icon="star" aria-pressed="false"></button>
+        <button id="preview" title="导出文本" data-icon="save"></button>
+      </header>
+      <div class="reader">
+        <article>
+          <time></time>
+          <input id="title" aria-label="手记标题" placeholder="手记标题" maxlength="52" />
+          <textarea id="body" aria-label="正文" placeholder="写下第一条观察…" rows="1"></textarea>
+          <figure>
+            <button id="art" title="放大插图"><img alt="" /></button>
+            <figcaption></figcaption>
+            <h3>色彩采样</h3>
+            <div id="colors"></div>
+          </figure>
+          <div id="todos"></div>
+          <small class="tip">点按标题或正文即可编辑 · 刷新后重置</small>
+        </article>
+        <p id="empty" hidden>没有选中的手记</p>
+      </div>
+    </main>
+    <dialog aria-label="查看插图">
+      <img alt="" />
+      <form method="dialog"><button title="关闭" data-icon="close"></button></form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manual / Quickstart</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <button id="menu" aria-label="Open navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18" /></svg>
+        </button>
+        <a class="logo" href="#quickstart">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="#12b789" d="M1 4Q7 2 14 7V29Q8 24 1 26Z" />
+            <path fill="#057c64" d="M17 7Q24 2 31 4V26Q23 24 17 29Z" />
+            <path fill="#55e4ae" d="M18 7Q21 2 27 0V21Q22 22 18 27Z" />
+          </svg>
+          Manual
+        </a>
+        <button id="search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" /></svg
+          >Search docs<kbd>⌘ K</kbd>
+        </button>
+        <span class="edition">Field notes <span>v1.0</span></span>
+        <button id="theme" title="Switch theme" aria-label="Dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0110 3.2a8 8 0 0010.8 10.8Z" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="layout wrap">
+      <nav id="chapters" aria-label="Documentation"></nav>
+      <main>
+        <section id="quickstart" class="intro" data-group="Getting started">
+          <svg class="stack" viewBox="0 0 212 170" fill="none" aria-hidden="true">
+            <defs>
+              <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="6" cy="6" r=".9" fill="#76cbb0" />
+              </pattern>
+              <radialGradient id="glow">
+                <stop stop-color="white" />
+                <stop offset="1" stop-color="white" stop-opacity="0" />
+              </radialGradient>
+              <mask id="fade"><rect width="212" height="170" fill="url(#glow)" /></mask>
+              <linearGradient id="mint" x2=".8" y2="1">
+                <stop stop-color="#dbfff0" />
+                <stop offset="1" stop-color="#50e5ad" />
+              </linearGradient>
+              <linearGradient id="side">
+                <stop stop-color="#49d2a2" />
+                <stop offset=".5" stop-color="#1fb784" />
+                <stop offset="1" stop-color="#82efc0" />
+              </linearGradient>
+              <g id="sheet" stroke="#11ac7c" stroke-width="1.2" stroke-linejoin="round">
+                <path fill="url(#side)" d="M41 60v8q0 3 4 5l56 28q5 3 10 0l56-28q4-2 4-5v-8" />
+                <path
+                  fill="url(#mint)"
+                  d="M45 55l56-28q5-3 10 0l56 28q8 5 0 10l-56 28q-5 3-10 0L45 65q-8-5 0-10Z"
+                />
+              </g>
+            </defs>
+            <rect width="212" height="170" fill="url(#dots)" mask="url(#fade)" />
+            <g stroke="#72d4ac" stroke-dasharray="3 4">
+              <path d="M8 52l193 96M201 53L9 149M18 111L182 29M28 29l166 83" />
+            </g>
+            <use href="#sheet" y="44" />
+            <use href="#sheet" y="22" />
+            <use href="#sheet" />
+            <path
+              d="M90 49l-17 9 17 9m32-18 17 9-17 9m-11-26-10 34"
+              stroke="#087455"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div class="eyebrow">Getting started</div>
+          <h1>Quickstart</h1>
+          <p>Turn raw response times into a latency report in three simple steps.</p>
+        </section>
+        <div class="note">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-9v1" />
+          </svg>
+          <span>Use a modern browser console or Python 3. No packages required.</span>
+        </div>
+        <div class="steps">
+          <section id="samples" data-group="Getting started">
+            <h2>Collect samples</h2>
+            <p>
+              Start with five request durations in milliseconds. Keep one unit across the entire
+              dataset.
+            </p>
+            <div class="code" data-snippet="0"></div>
+          </section>
+          <section id="median" data-group="Getting started">
+            <h2>Find the median</h2>
+            <p>
+              Sort the samples and take the middle value. Here we have an odd number of requests, so
+              the midpoint is unambiguous.
+            </p>
+            <div class="code" data-snippet="1"></div>
+          </section>
+          <section id="output" data-group="Getting started">
+            <h2>Print the result</h2>
+            <p>
+              Run the snippets in order in the same session. Expect <code>24 ms</code> for this
+              dataset.
+            </p>
+            <div class="code" data-snippet="2"></div>
+          </section>
+        </div>
+        <section id="filtering" data-group="Recipes">
+          <h2>Filter invalid values</h2>
+          <p>
+            Discard missing, negative and non-finite durations before sorting. Keep a legitimate
+            zero. Count rejected records separately so a broken source stays visible.
+          </p>
+          <div class="code" data-snippet="3"></div>
+        </section>
+        <section id="even" data-group="Recipes">
+          <h2>Even sample counts</h2>
+          <p>
+            With an even number of records, average the two middle values. For
+            <code>[8, 12, 14, 21]</code> the median is <code>13</code>. Guard against an empty
+            series first.
+          </p>
+          <div class="code" data-snippet="4"></div>
+        </section>
+        <section id="tail" data-group="Recipes">
+          <h2>Tail latency</h2>
+          <p>
+            The median can hide slow requests. Use a high percentile alongside it. For a nonempty
+            sorted array the nearest-rank p95 lies at zero-based index
+            <code>ceil(0.95 × n) − 1</code>. With just five samples this picks the maximum.
+          </p>
+        </section>
+        <section id="units" data-group="Reference">
+          <h2>Time units</h2>
+          <p>
+            One second equals 1,000 milliseconds or 1,000,000 microseconds. Convert observations
+            before combining sources. Round only the final display value.
+          </p>
+        </section>
+        <section id="glossary" data-group="Reference">
+          <h2>Glossary</h2>
+          <p><b>Duration</b> — elapsed time between the start and end of one operation.</p>
+          <p><b>Median</b> — the center of the ordered sample.</p>
+          <p><b>Tail</b> — the region containing the largest observations.</p>
+        </section>
+        <section id="trouble" data-group="Reference">
+          <h2>Troubleshooting</h2>
+          <p>
+            Wrong order in JavaScript? Check that you supplied a numeric comparison function.
+            Without it, the default sort compares text, placing 100 before 20.
+          </p>
+          <p>
+            Unexpected zero? Check whether your collection tool rounds to whole seconds. Store finer
+            units and rerun the report.
+          </p>
+          <a href="#quickstart">Back to top ↑</a>
+        </section>
+      </main>
+      <aside>
+        <h3>On this page</h3>
+        <nav id="toc" aria-label="On this page"></nav>
+      </aside>
+    </div>
+    <dialog aria-label="Search documentation">
+      <div class="searchbar">
+        <input
+          type="search"
+          aria-label="Search documentation"
+          placeholder="Find a topic…"
+          autofocus
+        /><button id="close">Esc</button>
+      </div>
+      <div id="results"></div>
+    </dialog>
+  </body>
+</html>

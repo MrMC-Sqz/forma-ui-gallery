@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lumen · Landscapes</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg id="icons" aria-hidden="true">
+      <defs>
+        <symbol id="chev" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" /></symbol>
+        <symbol id="love" viewBox="0 0 24 24">
+          <path d="M12 21C7 17 2 14 2 8.5 2 3 9 1.5 12 6c3-4.5 10-3 10 2.5C22 14 17 17 12 21Z" />
+        </symbol>
+        <symbol id="details" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 11v5m0-9v.25M10.5 11H12m-1.5 5h3" />
+        </symbol>
+        <symbol id="fit-icon" viewBox="0 0 24 24">
+          <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="album" inert>
+      <header>
+        <div>
+          <h1>Lumen</h1>
+          <p id="count"></p>
+        </div>
+        <div class="filters glass">
+          <button id="all" aria-pressed="true">All photos</button>
+          <button id="faves" aria-pressed="false">Favorites</button>
+        </div>
+      </header>
+      <section aria-label="Photos" id="grid"></section>
+      <p id="empty" hidden>Tap the heart on a photo to add it here.</p>
+    </main>
+    <section id="viewer" aria-label="Photo viewer">
+      <div id="picture">
+        <img id="photo" src="moraine.webp" draggable="false" alt="Moraine Lake" />
+      </div>
+      <div id="chrome">
+        <div class="top">
+          <button id="library" aria-label="Back to Lumen" class="glass">
+            <svg><use href="#chev" /></svg><span>Lumen</span>
+          </button>
+          <div class="place" aria-live="polite" aria-atomic="true">
+            <h2></h2>
+            <span id="region"></span>
+          </div>
+          <div class="actions glass">
+            <button id="heart" aria-label="Favorite" aria-pressed="false">
+              <svg><use href="#love" /></svg>
+            </button>
+            <button
+              id="info"
+              aria-expanded="false"
+              aria-label="Photo information"
+              aria-controls="detail"
+            >
+              <svg><use href="#details" /></svg>
+            </button>
+            <button
+              id="fit"
+              aria-pressed="false"
+              aria-label="Fit entire photo"
+              title="Fit entire photo"
+            >
+              <svg><use href="#fit-icon" /></svg>
+            </button>
+          </div>
+        </div>
+        <aside id="detail" class="glass" aria-label="Photo information" hidden>
+          <h3>Photo details</h3>
+          <dl>
+            <dt>Photographer</dt>
+            <dd id="artist"></dd>
+            <dt>Location</dt>
+            <dd id="location"></dd>
+            <dt>Local file</dt>
+            <dd id="size"></dd>
+          </dl>
+          <a id="open-file" target="_blank" rel="noopener noreferrer"
+            >Open photo in new tab
+            <svg viewBox="0 0 24 24"><path d="M8 16 19 5M9 5h10v10" /></svg
+          ></a>
+        </aside>
+        <footer>
+          <div class="paging" id="position"></div>
+          <div class="controls">
+            <button id="prev" class="glass" aria-label="Previous photo">
+              <svg><use href="#chev" /></svg>
+            </button>
+            <nav id="strip" class="glass" aria-label="Filmstrip"></nav>
+            <button id="next" class="glass" aria-label="Next photo">
+              <svg><use href="#chev" /></svg>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </body>
+</html>

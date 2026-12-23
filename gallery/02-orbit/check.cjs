@@ -1,0 +1,20 @@
+module.exports = async (page, assert) => {
+  const at = (s) => page.locator(s);
+  assert.equal(await at(".card").count(), 10);
+  await at("#query").fill("webhook");
+  assert.equal(await at(".card").count(), 1);
+  await at(".card").click();
+  await at("#status").selectOption("0");
+  await at("form .action").click();
+  assert.equal(await at("#progress").innerText(), "20% complete");
+  await at("[data-mode=list]").click();
+  assert(await at("#board.list").isVisible());
+  await at("#create").click();
+  await at("#title").fill("Test <safe> & issue");
+  await at("form .action").click();
+  assert.equal(await at(".card").count(), 11);
+  assert.equal(await at(".card b").first().textContent(), "Test <safe> & issue");
+  if (await at("#menu").isVisible()) await at("#menu").click();
+  await at('[data-filter="2"]').click();
+  assert.equal(await at("#total").textContent(), "4");
+};
